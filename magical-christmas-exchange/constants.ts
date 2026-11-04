@@ -9,6 +9,7 @@ export const DEFAULT_PARTICIPANTS: string[] = [
   "Caspar Lo",
   "Danny Lai",
   "Edward Kuo",
+  "Ethan Lu",
   "Gina Chiu",
   "Hao Lin",
   "Judy Tsou",
@@ -16,7 +17,6 @@ export const DEFAULT_PARTICIPANTS: string[] = [
   "Len Li",
   "Poy Chang",
   "Ted Lo",
-  "Toris Sun",
   "Vivian Cheng"
 ];
 
