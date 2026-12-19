@@ -2,6 +2,7 @@
 
 This project is a Vue 3 + Vite single-page application designed for a romantic, interactive celebration. AI agents should follow these guidelines for effective contributions:
 
+
 ## Project Architecture
 - **SPA Structure**: The app is a single-page Vue 3 application, bootstrapped via `main.js` and rendered in `App.vue`.
 - **Component Organization**: All major features are implemented as Vue components in `src/components/`. Key components include:
