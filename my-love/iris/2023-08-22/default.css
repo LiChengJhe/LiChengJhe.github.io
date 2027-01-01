@@ -508,6 +508,12 @@ body {
     transition-behavior: allow-discrete;
 }
 
+@supports not selector(:popover-open) {
+    .toast-card:not(.is-visible) {
+        display: none;
+    }
+}
+
 .toast-card:is(:popover-open, .is-visible) {
     display: flex;
     align-items: center;
