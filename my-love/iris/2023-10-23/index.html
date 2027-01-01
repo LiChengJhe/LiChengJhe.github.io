@@ -1,63 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-Hant">
 <head>
-  <meta http-equiv="cache-control" content="max-age=0" />
-  <meta http-equiv="cache-control" content="no-cache" />
-  <meta http-equiv="expires" content="0" />
-  <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-  <meta http-equiv="pragma" content="no-cache" />
-  <link rel="icon" href="./images/bear-gift.gif">
-  <base href=".">
-  <title>給鮭魚子的生日卡片💌</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="給鮭魚子的 2023 年生日立體賀卡，記錄我們相識與交往的每一天。" />
+  <link rel="icon" href="./images/bear-gift.gif" type="image/gif" />
+  <title>給鮭魚子的生日卡片 💌</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 
 <body>
-  <div class="card">
-    <div class="outside">
-      <div class="front">
-        <p>Happy Birthday</p>
+  <!-- Subtle ambient glow & confetti layer -->
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
 
-        <div class="cake">
-          <div class="top-layer">
-            <img width="100" loop="true" autoplay="true" alt="" src="./images/bear-cake.gif" />
-          </div>
-          <div class="middle-layer">
-            <img width="100" alt="" src="./images/bear-cake.gif" />
-          </div>
-          <div class="bottom-layer">
-            <img width="100" alt="" src="./images/bear-cake.gif" />
-          </div>
-          <div class="candle"></div>
+  <main class="stage">
+    <div class="card-scene">
+      <article
+        class="birthday-card"
+        id="birthday-card"
+        aria-label="給鮭魚子的生日賀卡"
+      >
+        <!-- Folding Cover (Front + Inside Left) -->
+        <div class="card-cover">
+          <!-- Front Cover -->
+          <section class="card-face card-front" aria-label="卡片封面">
+            <div class="foil-frame">
+              <header class="cover-header">
+                <p class="cover-date">
+                  <time datetime="2023-10-23">2023.10.23</time>
+                  <span aria-hidden="true">·</span>
+                  <span lang="en">FOR IRIS</span>
+                </p>
+                <h1 class="cover-title" lang="en">Happy Birthday</h1>
+                <p class="cover-subtitle">給親愛的鮭魚子</p>
+              </header>
+
+              <figure class="cover-illustration">
+                <div class="illustration-badge">
+                  <img
+                    src="./images/bear-cake.gif"
+                    alt="拿著生日蛋糕慶祝的可愛小熊動畫"
+                    width="370"
+                    height="300"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cake-ornament" aria-hidden="true">
+                  <span class="candle-flame"></span>
+                  <span class="candle-body"></span>
+                </div>
+              </figure>
+
+              <div class="cover-footer">
+                <button
+                  type="button"
+                  class="cover-open-trigger"
+                  id="cover-open-btn"
+                  aria-expanded="false"
+                  aria-controls="card-letter-content"
+                >
+                  <span>點擊打開卡片</span>
+                  <span aria-hidden="true">💌</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Inside Left Page (revealed when cover opens) -->
+          <section class="card-face card-inside-left" aria-label="紀念日與禮物插圖">
+            <div class="page-inner page-inner--left">
+              <figure class="gift-showcase">
+                <img
+                  src="./images/bear-gift.gif"
+                  alt="捧著禮物盒的可愛小熊動畫"
+                  width="370"
+                  height="300"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+
+              <div class="milestones" aria-label="相識與交往天數">
+                <div class="milestone-chip">
+                  <span class="milestone-label">相識至今</span>
+                  <strong class="milestone-value">
+                    <span data-days="acquaintance">--</span> 天
+                  </strong>
+                  <span class="milestone-date">2023.02.15 起</span>
+                </div>
+                <div class="milestone-chip">
+                  <span class="milestone-label">交往至今</span>
+                  <strong class="milestone-value">
+                    <span data-days="together">--</span> 天
+                  </strong>
+                  <span class="milestone-date">2023.04.23 起</span>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-      </div>
+
+        <!-- Inside Right Page (Heartfelt Letter) -->
+        <section
+          class="card-face card-inside-right"
+          id="card-letter-content"
+          aria-label="生日祝福信件"
+        >
+          <div class="page-inner page-inner--right">
+            <div class="letter-body">
+              <p class="letter-salutation">親愛的鮭魚子：</p>
+
+              <p>
+                我們已經相識 <strong class="day-highlight"><span data-days="acquaintance">--</span> 天</strong>👫、交往
+                <strong class="day-highlight"><span data-days="together">--</span> 天</strong>👩‍❤️‍💋‍👨。想想緣分真的是很奇妙～
+                我們都是屬於內向型人格，然而我們能從陌生到熟識再到交往，還能一直無話不談。
+              </p>
+
+              <p>
+                現在回想起來這種種的過程真是不可思議～ 我們的個性與習慣也十分契合、互補，我想可能冥冥之中神明自有安排吧！我很感謝神明讓我在對的時間遇見對的人，我會好好珍惜這段得來不易的緣分🥰
+              </p>
+
+              <p>
+                雖然我很盧又很黏人，但妳總是能溫柔包容我，我們也懂得互相對待彼此，我想這就是我們彼此愛的表現吧！😘
+              </p>
+
+              <p class="letter-wish">
+                今天讓我好好地大方招待妳吧！祝妳生日快樂🎉
+              </p>
+            </div>
+
+            <footer class="letter-signature">
+              <p class="signature-name">愛妳的存摺子 💘</p>
+              <p class="signature-date">
+                <time datetime="2023-10-23">2023 年 10 月 23 日</time>
+              </p>
+            </footer>
+          </div>
+        </section>
+      </article>
     </div>
-    <div class="back"></div>
-    <div class="inside">
-      <div class="content">
-        <p class="textLeft">親愛的鮭魚子</p>
-        <p id="content" class="textLeft"></p>
-        <p class="textRight">愛妳的存摺子💘<br/>2023 年 10 月 23 日</p>
-      </div>
-   
-      <img class="giftImg" width="200" alt="" src="./images/bear-gift.gif" />
+
+    <div class="card-controls">
+      <button
+        type="button"
+        class="toggle-card-btn"
+        id="toggle-card-btn"
+        aria-expanded="false"
+        aria-controls="card-letter-content"
+      >
+        打開卡片
+      </button>
     </div>
-  </div>
+  </main>
+
+  <script type="module" src="./script.js"></script>
 </body>
-<script>
-  const acquaintanceDate = new Date("02/15/2023");
-  const togetherDate = new Date("04/23/2023");
-  const today = new Date();
-  const diffDays = (date)=> Math.floor((today.getTime() - date.getTime()) / (1000 * 3600 * 24));
-
-  const acquaintanceDays = diffDays( acquaintanceDate);
-  const togetherDays = diffDays( togetherDate);
-  document.getElementById('content').innerHTML = 
-  `我們已經相識${acquaintanceDays}天👫、交往${togetherDays}天👩‍❤️‍💋‍👨。想想緣分真的是很奇妙~ 我們都是屬於內向型人格，然而我們能從陌生到熟識再到交往，還能一直無話不談`+
-  `。現在回想起來這種種的過程真是不可思議~ 我們的個性與習慣也十分契合、互補，我想可能冥冥之中神明自有安排吧! 我很感謝神明讓我在對得時間遇見對的人，我會好好珍惜這段得來不易的緣分🥰`+
-  `雖然我很盧又很黏人，但妳總是能溫柔包容我，我們也懂得互相對待彼此，我想這就是我們彼此愛的表現吧!😘`+
-  `今天讓我好好地大方招待妳吧! 祝妳生日快樂🎉`;
-</script>
-
 </html>
