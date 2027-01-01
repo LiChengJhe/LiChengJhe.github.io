@@ -107,10 +107,11 @@ function launchConfetti() {
 function setupCardInteractions() {
   const card = document.getElementById("birthday-card");
   const coverOpenBtn = document.getElementById("cover-open-btn");
-  const toggleBtn = document.getElementById("toggle-card-btn");
+  const closeBtn = document.getElementById("close-card-btn");
   const hint = document.getElementById("interaction-hint");
+  const frontCover = card?.querySelector(".card-front");
 
-  if (!card || !coverOpenBtn || !toggleBtn) {
+  if (!card || !coverOpenBtn || !closeBtn) {
     return;
   }
 
@@ -119,8 +120,11 @@ function setupCardInteractions() {
   const setCardOpen = (isOpen) => {
     card.classList.toggle("is-open", isOpen);
     coverOpenBtn.setAttribute("aria-expanded", String(isOpen));
-    toggleBtn.setAttribute("aria-expanded", String(isOpen));
-    toggleBtn.textContent = isOpen ? "闔上卡片" : "翻開卡片";
+    closeBtn.hidden = !isOpen;
+
+    if (frontCover) {
+      frontCover.inert = isOpen;
+    }
 
     if (hint) {
       const isCompactViewport = window.matchMedia("(max-width: 820px)").matches;
@@ -141,13 +145,11 @@ function setupCardInteractions() {
     setCardOpen(true);
   });
 
-  toggleBtn.addEventListener("click", () => {
-    const isCurrentlyOpen = card.classList.contains("is-open");
-    setCardOpen(!isCurrentlyOpen);
+  closeBtn.addEventListener("click", () => {
+    setCardOpen(false);
   });
 
   // Clicking anywhere on the closed cover flips it open
-  const frontCover = card.querySelector(".card-front");
   if (frontCover) {
     frontCover.addEventListener("click", (event) => {
       if (event.target.closest("button")) {
