@@ -10,14 +10,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 
 <body>
-  <!-- Subtle ambient glow & confetti layer -->
+  <!-- Ambient warm bokeh & celebratory confetti layer -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--1"></span>
+    <span class="ambient-orb ambient-orb--2"></span>
+    <span class="ambient-orb ambient-orb--3"></span>
+  </div>
   <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
 
   <main class="stage">
@@ -27,15 +32,35 @@
         id="birthday-card"
         aria-label="給鮭魚子的生日賀卡"
       >
-        <!-- Folding Cover (Front + Inside Left) -->
+        <!-- 3D Folding Cover (Front Cover + Inside Left Page) -->
         <div class="card-cover">
           <!-- Front Cover -->
           <section class="card-face card-front" aria-label="卡片封面">
+            <div class="cover-sheen" aria-hidden="true"></div>
+
             <div class="foil-frame">
+              <!-- Delicate gold-foil corner flourishes -->
+              <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 36 36" aria-hidden="true">
+                <path d="M2 34V12C2 6.5 6.5 2 12 2H34M8 28V14C8 10.7 10.7 8 14 8H28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="1.6" fill="currentColor"/>
+              </svg>
+              <svg class="corner-ornament corner-ornament--tr" viewBox="0 0 36 36" aria-hidden="true">
+                <path d="M2 34V12C2 6.5 6.5 2 12 2H34M8 28V14C8 10.7 10.7 8 14 8H28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="1.6" fill="currentColor"/>
+              </svg>
+              <svg class="corner-ornament corner-ornament--bl" viewBox="0 0 36 36" aria-hidden="true">
+                <path d="M2 34V12C2 6.5 6.5 2 12 2H34M8 28V14C8 10.7 10.7 8 14 8H28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="1.6" fill="currentColor"/>
+              </svg>
+              <svg class="corner-ornament corner-ornament--br" viewBox="0 0 36 36" aria-hidden="true">
+                <path d="M2 34V12C2 6.5 6.5 2 12 2H34M8 28V14C8 10.7 10.7 8 14 8H28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="1.6" fill="currentColor"/>
+              </svg>
+
               <header class="cover-header">
                 <p class="cover-date">
                   <time datetime="2023-10-23">2023.10.23</time>
-                  <span aria-hidden="true">·</span>
+                  <span class="date-dot" aria-hidden="true">✦</span>
                   <span lang="en">FOR IRIS</span>
                 </p>
                 <h1 class="cover-title" lang="en">Happy Birthday</h1>
@@ -43,7 +68,7 @@
               </header>
 
               <figure class="cover-illustration">
-                <div class="illustration-badge">
+                <div class="illustration-arch">
                   <img
                     src="./images/bear-cake.gif"
                     alt="拿著生日蛋糕慶祝的可愛小熊動畫"
@@ -61,22 +86,25 @@
               <div class="cover-footer">
                 <button
                   type="button"
-                  class="cover-open-trigger"
+                  class="wax-seal-btn"
                   id="cover-open-btn"
                   aria-expanded="false"
                   aria-controls="card-letter-content"
                 >
-                  <span>點擊打開卡片</span>
-                  <span aria-hidden="true">💌</span>
+                  <span class="wax-seal-emblem" aria-hidden="true">💌</span>
+                  <span class="wax-seal-text">翻開卡片</span>
                 </button>
               </div>
             </div>
           </section>
 
-          <!-- Inside Left Page (revealed when cover opens) -->
+          <!-- Inside Left Page (revealed on desktop as the cover opens) -->
           <section class="card-face card-inside-left" aria-label="紀念日與禮物插圖">
             <div class="page-inner page-inner--left">
-              <figure class="gift-showcase">
+              <p class="page-kicker" lang="en">Our Precious Days</p>
+
+              <figure class="gift-polaroid">
+                <div class="polaroid-tape" aria-hidden="true"></div>
                 <img
                   src="./images/bear-gift.gif"
                   alt="捧著禮物盒的可愛小熊動畫"
@@ -85,6 +113,7 @@
                   loading="lazy"
                   decoding="async"
                 />
+                <figcaption class="polaroid-caption">A little surprise for you 🎁</figcaption>
               </figure>
 
               <div class="milestones" aria-label="相識與交往天數">
@@ -113,7 +142,33 @@
           id="card-letter-content"
           aria-label="生日祝福信件"
         >
+          <!-- Realistic cast shadow from the cover as it opens/closes -->
+          <div class="inner-cast-shadow" aria-hidden="true"></div>
+
           <div class="page-inner page-inner--right">
+            <!-- Compact gift & milestone strip visible on mobile single-page view -->
+            <div class="mobile-keepsake" aria-hidden="false">
+              <img
+                class="mobile-gift-img"
+                src="./images/bear-gift.gif"
+                alt="捧著禮物盒的可愛小熊動畫"
+                width="370"
+                height="300"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="mobile-milestones">
+                <span class="mobile-badge">相識 <strong data-days="acquaintance">--</strong> 天</span>
+                <span class="mobile-badge">交往 <strong data-days="together">--</strong> 天</span>
+              </div>
+            </div>
+
+            <div class="letter-ornament" aria-hidden="true">
+              <span class="ornament-line"></span>
+              <span class="ornament-star">✦</span>
+              <span class="ornament-line"></span>
+            </div>
+
             <div class="letter-body">
               <p class="letter-salutation">親愛的鮭魚子：</p>
 
@@ -155,8 +210,9 @@
         aria-expanded="false"
         aria-controls="card-letter-content"
       >
-        打開卡片
+        翻開卡片
       </button>
+      <p class="interaction-hint" id="interaction-hint">點擊卡片封面即可翻閱</p>
     </div>
   </main>
 

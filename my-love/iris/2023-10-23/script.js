@@ -102,12 +102,13 @@ function launchConfetti() {
 }
 
 /**
- * Wires up the card open/close toggle interactions and ARIA states.
+ * Wires up the 3D card open/close interactions, ARIA states, and keyboard support.
  */
 function setupCardInteractions() {
   const card = document.getElementById("birthday-card");
   const coverOpenBtn = document.getElementById("cover-open-btn");
   const toggleBtn = document.getElementById("toggle-card-btn");
+  const hint = document.getElementById("interaction-hint");
 
   if (!card || !coverOpenBtn || !toggleBtn) {
     return;
@@ -119,7 +120,16 @@ function setupCardInteractions() {
     card.classList.toggle("is-open", isOpen);
     coverOpenBtn.setAttribute("aria-expanded", String(isOpen));
     toggleBtn.setAttribute("aria-expanded", String(isOpen));
-    toggleBtn.textContent = isOpen ? "闔上卡片" : "打開卡片";
+    toggleBtn.textContent = isOpen ? "闔上卡片" : "翻開卡片";
+
+    if (hint) {
+      const isCompactViewport = window.matchMedia("(max-width: 820px)").matches;
+      hint.textContent = isOpen
+        ? isCompactViewport
+          ? "點擊上方按鈕即可闔上卡片"
+          : "點擊左側內頁或按鈕即可闔上卡片"
+        : "點擊卡片封面即可翻閱";
+    }
 
     if (isOpen && !hasCelebrated) {
       hasCelebrated = true;
@@ -136,7 +146,7 @@ function setupCardInteractions() {
     setCardOpen(!isCurrentlyOpen);
   });
 
-  // Allow clicking anywhere on the closed front cover to open the card
+  // Clicking anywhere on the closed cover flips it open
   const frontCover = card.querySelector(".card-front");
   if (frontCover) {
     frontCover.addEventListener("click", (event) => {
@@ -146,6 +156,23 @@ function setupCardInteractions() {
       setCardOpen(true);
     });
   }
+
+  // Clicking the opened left inner page folds the card shut like a physical card
+  const insideLeft = card.querySelector(".card-inside-left");
+  if (insideLeft) {
+    insideLeft.addEventListener("click", () => {
+      if (card.classList.contains("is-open")) {
+        setCardOpen(false);
+      }
+    });
+  }
+
+  // Allow pressing Escape to fold the card shut
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && card.classList.contains("is-open")) {
+      setCardOpen(false);
+    }
+  });
 }
 
 renderMilestoneDays();
