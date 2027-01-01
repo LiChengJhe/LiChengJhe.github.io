@@ -1,95 +1,79 @@
 <template>
   <section class="hero-section">
-    <div class="hero-bg-shapes">
-      <div class="glow-sphere sphere-1"></div>
-      <div class="glow-sphere sphere-2"></div>
-      <div class="glow-sphere sphere-3"></div>
+    <div class="hero-ambient" aria-hidden="true">
+      <div class="ambient-wash wash-maple"></div>
+      <div class="ambient-wash wash-ginkgo"></div>
     </div>
 
     <div class="container hero-content">
-      <!-- Top Romantic Tag -->
-      <div class="hero-badge-wrap">
-        <span class="hero-pill animate-pulse-glow">
-          <span class="pill-sparkle">💖</span>
-          <span>Happy Birthday to Yen-Yu (彥伃) • 10/23 專屬紀念</span>
-        </span>
-      </div>
-
-      <!-- Main Title -->
-      <h1 class="hero-title font-serif">
-        2026 關西初秋浪漫之旅
-        <span class="hero-title-highlight font-display">Kansai Journey • 承哲 & 彥伃</span>
-      </h1>
-
-      <!-- Subtitle Description -->
-      <p class="hero-desc">
-        「把京都悠遠的茶香古街、伊根蔚藍的海浪、琵琶湖的湖光山色，以及我們彼此的甜蜜笑聲，<br class="hidden-mobile"/>
-        化作這張飛往日本的來回機票，送給最特別的妳。」
+      <!-- Editorial Eyebrow -->
+      <p class="hero-eyebrow animate-enter">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span>HAPPY BIRTHDAY TO YEN-YU • 2026.10.23</span>
+        <span class="eyebrow-line" aria-hidden="true"></span>
       </p>
 
-      <!-- Family & Gift Tags -->
-      <div class="hero-tags-row">
-        <div class="hero-tag-item">
-          <span class="tag-icon">✈️</span>
-          <span class="tag-text"><strong>生日禮物</strong>：贊助彥伃來回機票 (承哲 贈)</span>
-        </div>
-        <div class="hero-tag-item">
-          <span class="tag-icon">📅</span>
-          <span class="tag-text"><strong>旅行日期</strong>：2026/10/08 (四) ～ 10/13 (二)</span>
-        </div>
-        <div class="hero-tag-item">
-          <span class="tag-icon">💑</span>
-          <span class="tag-text"><strong>甜蜜同遊</strong>：彥伃 • 承哲 兩人專屬旅程</span>
-        </div>
-      </div>
+      <!-- Main Title -->
+      <h1 class="hero-title font-serif animate-enter animate-enter-delay-1">
+        2026 關西初秋浪漫之旅
+        <span class="hero-subtitle font-display">Kansai Journey • 承哲 &amp; 彥伃</span>
+      </h1>
 
-      <!-- Countdowns & Date Milestones -->
-      <div class="hero-countdown-grid">
-        <a href="#itinerary" class="countdown-card glass-card clickable-card">
-          <div class="cd-header">
-            <span class="cd-icon">🌟</span>
-            <span class="cd-label">關西旅行足跡</span>
+      <!-- Poetic Dedication -->
+      <blockquote class="hero-quote font-serif animate-enter animate-enter-delay-2">
+        「把京都悠遠的茶香古街、伊根蔚藍的海浪、琵琶湖的湖光山色，以及我們彼此的甜蜜笑聲，<br class="desktop-break" />
+        化作這張飛往日本的來回機票，送給最特別的妳。」
+      </blockquote>
+
+      <!-- Clean Metadata Strip -->
+      <dl class="hero-meta-strip animate-enter animate-enter-delay-2">
+        <div class="meta-cell">
+          <dt>生日禮物</dt>
+          <dd>贊助彥伃來回機票（承哲 贈）</dd>
+        </div>
+        <div class="meta-divider" aria-hidden="true"></div>
+        <div class="meta-cell">
+          <dt>旅行日期</dt>
+          <dd>2026/10/08 (四) ～ 10/13 (二)</dd>
+        </div>
+        <div class="meta-divider" aria-hidden="true"></div>
+        <div class="meta-cell">
+          <dt>甜蜜同遊</dt>
+          <dd>彥伃 • 承哲 兩人專屬旅程</dd>
+        </div>
+      </dl>
+
+      <!-- Milestone Navigation Cards -->
+      <div class="hero-milestones animate-enter animate-enter-delay-3">
+        <a href="#itinerary" class="milestone-card">
+          <div class="ms-eyebrow">關西旅行足跡</div>
+          <div class="ms-value font-display">
+            6<span class="ms-unit-inline">天</span>5<span class="ms-unit-inline">夜</span>
           </div>
-          <div class="cd-body">
-            <div class="cd-number font-display">6<span class="cd-sub">天</span>5<span class="cd-sub">夜</span></div>
-            <div class="cd-unit">圓滿甜蜜回憶</div>
-          </div>
-          <div class="cd-date">2026/10/08 ～ 10/13 同行</div>
-          <div class="card-jump-hint">
+          <div class="ms-caption">2026/10/08 ～ 10/13 圓滿回憶</div>
+          <div class="ms-action">
             <span>瀏覽每日行程</span>
-            <span class="jump-arrow">➔</span>
+            <span class="ms-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a href="#birthday-card" class="countdown-card glass-card cd-birthday-card clickable-card">
-          <div class="cd-header">
-            <span class="cd-icon">🎂</span>
-            <span class="cd-label">10/23 彥伃生日</span>
-          </div>
-          <div class="cd-body">
-            <div class="cd-number font-display text-blush">10/23</div>
-            <div class="cd-unit">彥伃壽星大快樂 🎉</div>
-          </div>
-          <div class="cd-date">手寫卡片與滿滿祝福</div>
-          <div class="card-jump-hint hint-blush">
+        <a href="#birthday-card" class="milestone-card milestone-birthday">
+          <div class="ms-eyebrow">10/23 彥伃生日</div>
+          <div class="ms-value font-display is-blush">10/23</div>
+          <div class="ms-caption">手寫卡片與滿滿生日祝福</div>
+          <div class="ms-action is-blush">
             <span>閱讀生日情書</span>
-            <span class="jump-arrow">➔</span>
+            <span class="ms-arrow" aria-hidden="true">→</span>
           </div>
         </a>
 
-        <a href="#itinerary" class="countdown-card glass-card clickable-card">
-          <div class="cd-header">
-            <span class="cd-icon">🗾</span>
-            <span class="cd-label">精彩跨城巡禮</span>
-          </div>
-          <div class="cd-body">
-            <div class="cd-number font-display">大阪•京都•滋賀</div>
-            <div class="cd-unit">雙人專屬回憶</div>
-          </div>
-          <div class="cd-date">心齋橋 • 宇治 • 伊根 • USJ</div>
-          <div class="card-jump-hint">
-            <span>查看景點足跡</span>
-            <span class="jump-arrow">➔</span>
+        <a href="#flight" class="milestone-card">
+          <div class="ms-eyebrow">精彩跨城巡禮</div>
+          <div class="ms-value font-serif ms-value-cities">大阪・京都・滋賀</div>
+          <div class="ms-caption">心齋橋 • 宇治 • 伊根 • USJ</div>
+          <div class="ms-action">
+            <span>查看專屬登機證</span>
+            <span class="ms-arrow" aria-hidden="true">→</span>
           </div>
         </a>
       </div>
@@ -98,58 +82,47 @@
 </template>
 
 <script setup lang="ts">
-// HeroBanner static presentation
+// Editorial hero section for the 2026 Kansai birthday journal
 </script>
 
 <style scoped>
 .hero-section {
   position: relative;
-  min-height: 90vh;
+  min-height: 86vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 7rem 0 4rem;
+  padding: 7.5rem 0 4.5rem;
   overflow: hidden;
 }
 
-.hero-bg-shapes {
+.hero-ambient {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
   z-index: 0;
 }
 
-.glow-sphere {
+.ambient-wash {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.55;
+  filter: blur(90px);
 }
 
-.sphere-1 {
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, rgba(232, 93, 78, 0.35), transparent 70%);
-  top: -80px;
+.wash-maple {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(181, 56, 46, 0.16), transparent 70%);
+  top: -110px;
   left: -80px;
 }
 
-.sphere-2 {
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(229, 169, 60, 0.3), transparent 70%);
-  bottom: -60px;
-  right: -60px;
-}
-
-.sphere-3 {
-  width: 360px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(232, 99, 128, 0.25), transparent 70%);
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.wash-ginkgo {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(217, 155, 56, 0.16), transparent 70%);
+  bottom: -100px;
+  right: -80px;
 }
 
 .hero-content {
@@ -158,278 +131,266 @@
   text-align: center;
 }
 
-.hero-badge-wrap {
+/* Editorial Eyebrow */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--primary-maple);
   margin-bottom: 1.5rem;
 }
 
-.hero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1.35rem;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1.5px solid rgba(232, 99, 128, 0.4);
-  border-radius: var(--radius-full);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--primary-maple-dark);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 16px rgba(232, 99, 128, 0.18);
+.eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: rgba(181, 56, 46, 0.4);
 }
 
-.pill-sparkle {
-  font-size: 1.1rem;
-}
-
+/* Title */
 .hero-title {
   font-size: 2.35rem;
   font-weight: 900;
   color: var(--kyoto-indigo);
-  line-height: 1.25;
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.01em;
+  line-height: 1.24;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.4rem;
 }
 
 @media (min-width: 768px) {
   .hero-title {
-    font-size: 3.6rem;
+    font-size: 3.45rem;
   }
 }
 
-.hero-title-highlight {
+.hero-subtitle {
   display: block;
-  font-size: 1.7rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--primary-maple), var(--accent-ginkgo-dark));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-top: 0.4rem;
-}
-
-@media (min-width: 768px) {
-  .hero-title-highlight {
-    font-size: 2.5rem;
-  }
-}
-
-.hero-desc {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
-  max-width: 780px;
-  margin: 0 auto 2rem;
-  font-family: var(--font-serif);
-}
-
-@media (min-width: 768px) {
-  .hero-desc {
-    font-size: 1.2rem;
-  }
-}
-
-.hero-tags-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.85rem;
-  margin-bottom: 2.5rem;
-}
-
-.hero-tag-item {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(184, 59, 50, 0.15);
-  padding: 0.4rem 1rem;
-  border-radius: var(--radius-full);
-  font-size: 0.9rem;
-  color: var(--text-main);
-  backdrop-filter: blur(8px);
-}
-
-.tag-icon {
-  font-size: 1.05rem;
-}
-
-/* Countdown Grid */
-.hero-countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  gap: 1.25rem;
-  max-width: 960px;
-  margin: 0 auto 2.5rem;
-}
-
-@media (min-width: 640px) {
-  .hero-countdown-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.countdown-card {
-  padding: 1.5rem 1.25rem;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
-  color: inherit;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.clickable-card {
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.clickable-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 32px rgba(184, 59, 50, 0.16);
-  border-color: rgba(184, 59, 50, 0.35);
-}
-
-.cd-birthday-card {
-  border-color: rgba(232, 99, 128, 0.35);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(253, 238, 242, 0.85));
-}
-
-.cd-birthday-card.clickable-card:hover {
-  box-shadow: 0 14px 32px rgba(232, 99, 128, 0.25);
-  border-color: rgba(232, 99, 128, 0.5);
-}
-
-.card-jump-hint {
-  margin-top: 0.75rem;
-  padding-top: 0.5rem;
-  border-top: 1px dashed rgba(184, 59, 50, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--primary-maple);
-  transition: all 0.2s ease;
-}
-
-.card-jump-hint.hint-blush {
-  color: var(--accent-blush);
-  border-color: rgba(232, 99, 128, 0.2);
-}
-
-.jump-arrow {
-  transition: transform 0.2s ease;
-}
-
-.clickable-card:hover .jump-arrow {
-  transform: translateX(4px);
-}
-
-.cd-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  margin-bottom: 0.5rem;
-}
-
-.cd-icon {
-  font-size: 1.2rem;
-}
-
-.cd-label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  letter-spacing: 0.05em;
-}
-
-.cd-body {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.4rem;
-  margin-bottom: 0.4rem;
-}
-
-.cd-number {
-  font-size: 2.6rem;
-  font-weight: 900;
-  color: var(--primary-maple);
-  line-height: 1;
-}
-
-.cd-sub {
-  font-size: 1.4rem;
-  margin: 0 0.2rem;
-  color: var(--text-secondary);
-}
-
-.text-blush {
-  color: var(--accent-blush);
-}
-
-.cd-unit {
-  font-size: 0.85rem;
+  margin-top: 0.55rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--primary-maple);
+  letter-spacing: 0.06em;
 }
-
-.cd-date {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--kyoto-indigo);
-  background: rgba(0, 0, 0, 0.04);
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-full);
-  display: inline-block;
-}
-
 
 @media (min-width: 768px) {
-  .hidden-mobile {
+  .hero-subtitle {
+    font-size: 1.7rem;
+  }
+}
+
+/* Quote */
+.hero-quote {
+  font-size: 1.02rem;
+  line-height: 1.95;
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .hero-quote {
+    font-size: 1.14rem;
+  }
+}
+
+.desktop-break {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktop-break {
     display: inline;
   }
 }
 
-/* Mobile Friendly Optimization */
-@media (max-width: 576px) {
+/* Metadata Strip */
+.hero-meta-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem 1.5rem;
+  padding: 0.9rem 1.75rem;
+  margin: 0 auto 2.75rem;
+  background: rgba(255, 253, 249, 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.meta-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.meta-cell dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.meta-cell dd {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--kyoto-indigo);
+}
+
+.meta-divider {
+  display: none;
+  width: 1px;
+  height: 28px;
+  background: var(--border-subtle);
+}
+
+@media (min-width: 768px) {
+  .meta-divider {
+    display: block;
+  }
+}
+
+/* Milestones */
+.hero-milestones {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+@media (min-width: 680px) {
+  .hero-milestones {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.milestone-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.55rem 1.35rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.milestone-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(181, 56, 46, 0.32);
+}
+
+.milestone-birthday {
+  background: linear-gradient(155deg, #ffffff 0%, #fdf1f4 100%);
+  border-color: rgba(212, 86, 114, 0.28);
+}
+
+.milestone-birthday:hover {
+  border-color: rgba(212, 86, 114, 0.5);
+}
+
+.ms-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.ms-value {
+  font-size: 2.35rem;
+  font-weight: 900;
+  color: var(--primary-maple);
+  line-height: 1.15;
+  margin-bottom: 0.45rem;
+}
+
+.ms-value-cities {
+  font-size: 1.55rem;
+  font-weight: 800;
+  padding: 0.35rem 0;
+  color: var(--kyoto-indigo);
+}
+
+.ms-unit-inline {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin: 0 0.18rem;
+}
+
+.ms-value.is-blush {
+  color: var(--accent-blush);
+}
+
+.ms-caption {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.ms-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-maple);
+}
+
+.ms-action.is-blush {
+  color: var(--accent-blush-dark);
+  border-top-color: rgba(212, 86, 114, 0.18);
+}
+
+.ms-arrow {
+  transition: transform 0.2s ease;
+}
+
+.milestone-card:hover .ms-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 640px) {
   .hero-section {
-    padding-top: 6.5rem;
-    padding-bottom: 3rem;
+    padding: 6.25rem 0 3rem;
+    min-height: auto;
   }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    gap: 0.55rem;
+  }
+
+  .eyebrow-line {
+    width: 18px;
+  }
+
   .hero-title {
-    font-size: 1.95rem;
+    font-size: 1.9rem;
   }
-  .hero-title-highlight {
-    font-size: 1.45rem;
+
+  .hero-subtitle {
+    font-size: 1.1rem;
   }
-  .hero-desc {
-    font-size: 0.95rem;
-    line-height: 1.7;
-  }
-  .hero-countdown-grid {
-    gap: 0.85rem;
-  }
-  .countdown-card {
-    padding: 1.15rem 1rem;
-  }
-  .cd-number {
-    font-size: 2.1rem;
-  }
-  .hero-actions {
-    flex-direction: column;
+
+  .hero-meta-strip {
     width: 100%;
+    padding: 0.85rem 1rem;
     gap: 0.75rem;
-  }
-  .hero-actions .btn {
-    width: 100%;
-    padding: 0.85rem 1.25rem;
-    font-size: 0.98rem;
-    justify-content: center;
   }
 }
 </style>

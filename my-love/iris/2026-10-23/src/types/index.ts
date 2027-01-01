@@ -18,22 +18,31 @@ export interface FlightDetail {
   statusBadge: string
 }
 
+export type ItineraryCategory =
+  | 'flight'
+  | 'transport'
+  | 'food'
+  | 'shopping'
+  | 'attraction'
+  | 'hotel'
+  | 'activity'
+
 export interface ItineraryItem {
   id: string
   time: string
   title: string
   description?: string
-  category: 'flight' | 'transport' | 'food' | 'shopping' | 'attraction' | 'hotel' | 'activity'
+  category: ItineraryCategory
   icon: string
   cost?: string
   location?: string
-  elderTips?: string // 長輩/家族貼心提醒
-  mustTry?: string // 必吃必買特色
-  transitInfo?: string // 交通乘車與轉乘指引
-  romanticNote?: string // 承哲的專屬浪漫留言與心動便箋
-  image?: string // 景點精選照片/甜蜜合照
-  images?: string[] // 多張精選照片合集
-  imageCaption?: string // 照片說明標題
+  elderTips?: string
+  mustTry?: string
+  transitInfo?: string
+  romanticNote?: string
+  image?: string
+  images?: string[]
+  imageCaption?: string
 }
 
 export interface DailyPlan {
@@ -53,32 +62,38 @@ export interface DailyPlan {
   itemsPlanB?: ItineraryItem[]
 }
 
-export interface PhotoItem {
-  id: string
-  title: string
-  location: string
-  date: string
-  imageUrl: string
-  category: 'osaka' | 'kyoto' | 'sea_kyoto' | 'shiga' | 'gourmet' | 'sweet'
-  categoryName: string
-  description: string
-  featured?: boolean
-  tags?: string[]
+export interface MemoryHighlight {
+  icon: string
+  place: string
+  text: string
+  dayNumber: number
 }
 
-export interface PackingItem {
+export interface BirthdayCoupon {
   id: string
-  category: 'documents' | 'clothing' | 'electronics' | 'elderCare' | 'shopping'
-  name: string
-  description?: string
-  requiredFor: string // e.g. "所有人", "彥伃", "承哲", "長輩必備"
-  completed: boolean
-}
-
-export interface TravelCareTip {
   icon: string
   title: string
-  subtitle: string
   description: string
-  practicalTips: string[]
+  expiry: string
+  redeemed: boolean
+}
+
+export interface NavLinkItem {
+  href: string
+  icon: string
+  label: string
+  mobileTitle: string
+  mobileDesc: string
+  special?: boolean
+  badge?: string
+  external?: boolean
+  variant?: 'default' | 'special' | 'photos' | 'coupon'
+}
+
+export interface QuickDayItem {
+  day: number
+  label: string
+  icon: string
+  spot: string
+  shortTitle: string
 }

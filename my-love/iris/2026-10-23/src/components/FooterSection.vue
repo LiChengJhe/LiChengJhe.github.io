@@ -1,9 +1,7 @@
 <template>
   <footer class="footer-section">
     <div class="container footer-content">
-      <div class="footer-seal">
-        <span class="seal-icon">🌸</span>
-      </div>
+      <div class="footer-seal" aria-hidden="true">🌸</div>
 
       <h3 class="footer-title font-serif">
         2026 關西浪漫之旅 • 彥伃 10/23 生日特別紀念
@@ -14,20 +12,16 @@
       </p>
 
       <div class="footer-credits">
-        <div class="credit-badge">
-          <span>💖 承哲 ＆ 彥伃 的甜蜜旅行專屬網頁</span>
-        </div>
-        <div class="family-badge">
-          <span>💑 甜蜜同遊：彥伃 (壽星公主) • 承哲 (專屬領隊)</span>
-        </div>
+        <span class="credit-badge">💖 承哲 ＆ 彥伃 的甜蜜旅行專屬網頁</span>
+        <span class="credit-badge">💑 甜蜜同遊：彥伃 (壽星公主) • 承哲 (專屬領隊)</span>
       </div>
 
       <div class="footer-bottom">
         <p class="copyright">
           © 2026 Kansai Journey • Designed with Love by 承哲 for 彥伃
         </p>
-        <button class="back-to-top-btn" @click="scrollToTop">
-          <span>⬆️ 回到頂部</span>
+        <button type="button" class="back-to-top-btn" @click="scrollToTop">
+          ↑ 回到頂部
         </button>
       </div>
     </div>
@@ -42,61 +36,60 @@ function scrollToTop() {
 
 <style scoped>
 .footer-section {
-  background: linear-gradient(180deg, var(--bg-washi), #ede4d8);
-  border-top: 1px solid rgba(184, 59, 50, 0.15);
-  padding: 4rem 0 3rem;
-  margin-top: 4rem;
+  background: linear-gradient(180deg, var(--bg-washi), #eee4d6);
+  border-top: 1px solid var(--border-subtle);
+  padding: 4rem 0 2.75rem;
+  margin-top: 3rem;
   text-align: center;
-  position: relative;
 }
 
 .footer-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .footer-seal {
-  width: 54px;
-  height: 54px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background: var(--primary-maple-soft);
-  border: 1.5px solid var(--primary-maple);
+  border: 1px solid rgba(181, 56, 46, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
 }
 
 .footer-title {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--kyoto-indigo);
 }
 
 .footer-romantic-quote {
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--text-secondary);
-  max-width: 620px;
-  line-height: 1.8;
+  max-width: 600px;
+  line-height: 1.85;
 }
 
 .footer-credits {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
-  margin: 0.5rem 0;
+  gap: 0.65rem;
+  margin: 0.35rem 0;
 }
 
-.credit-badge, .family-badge {
-  font-size: 0.85rem;
+.credit-badge {
+  font-size: 0.83rem;
   font-weight: 600;
-  padding: 0.35rem 0.9rem;
+  padding: 0.34rem 0.9rem;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--border-subtle);
   color: var(--kyoto-indigo);
 }
 
@@ -106,10 +99,10 @@ function scrollToTop() {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding-top: 2rem;
-  border-top: 1px dashed rgba(0, 0, 0, 0.1);
-  margin-top: 1.5rem;
-  gap: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px dashed rgba(154, 120, 96, 0.3);
+  margin-top: 1.25rem;
+  gap: 0.85rem;
 }
 
 .copyright {
@@ -118,19 +111,19 @@ function scrollToTop() {
 }
 
 .back-to-top-btn {
-  background: white;
-  border: 1px solid rgba(184, 59, 50, 0.2);
+  background: #ffffff;
+  border: 1px solid rgba(181, 56, 46, 0.28);
   color: var(--primary-maple);
   padding: 0.4rem 1rem;
   border-radius: var(--radius-full);
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .back-to-top-btn:hover {
   background: var(--primary-maple);
-  color: white;
+  color: #ffffff;
 }
 </style>
