@@ -1,27 +1,18 @@
 <template>
   <section id="memories" class="section-shell gallery" aria-labelledby="memories-title">
-    <header class="section-header">
-      <span class="eyebrow">Treasure Collection</span>
-      <h2 id="memories-title">專屬於我們的相簿</h2>
-      <p>
-        這些片刻都值得被珍藏。點開照片，就能看到我們一起寫下的故事，也歡迎連到完整相簿細細回味。
-      </p>
-
-      <figure class="gallery__film" :aria-label="HEADER_FILM.label">
-        <div class="gallery__film-frame">
-          <video
-            :src="HEADER_FILM.src"
-            autoplay
-            muted
-            loop
-            playsinline
-            controls
-            preload="metadata"
-          ></video>
-          <span class="gallery__film-hint">{{ HEADER_FILM.hint }}</span>
-        </div>
-      </figure>
-    </header>
+    <SectionHeader
+      eyebrow="Treasure Collection"
+      title="專屬於我們的相簿"
+      subtitle="這些片刻都值得被珍藏。點開照片，就能看到我們一起寫下的故事，也歡迎連到完整相簿細細回味。"
+      heading-id="memories-title"
+    >
+      <MediaFilmFrame
+        :src="HEADER_FILM.src"
+        :label="HEADER_FILM.label"
+        :hint="HEADER_FILM.hint"
+        max-width="540px"
+      />
+    </SectionHeader>
 
     <div class="gallery__grid" role="list">
       <article
@@ -43,7 +34,11 @@
               :alt="memory.alt"
               :style="memory.focus ? { objectPosition: memory.focus } : undefined"
               loading="lazy"
+              decoding="async"
             />
+            <span class="memory-card__index" aria-hidden="true">
+              {{ String(index + 1).padStart(2, '0') }}
+            </span>
             <span class="memory-card__zoom-hint" aria-hidden="true">點擊放大</span>
           </div>
         </button>
@@ -77,9 +72,11 @@
 
 <script setup>
 import { computed, ref } from 'vue';
+import SectionHeader from './SectionHeader.vue';
+import MediaFilmFrame from './MediaFilmFrame.vue';
+import MemoryLightbox from './MemoryLightbox.vue';
 import { HEADER_FILM, MEMORIES } from '../data/memories';
 import { useScrollReveal } from '../composables/useScrollReveal';
-import MemoryLightbox from './MemoryLightbox.vue';
 
 const { registerElement } = useScrollReveal('memory-card--visible', {
   threshold: 0.08,
@@ -112,46 +109,12 @@ const showNextMemory = () => {
 </script>
 
 <style scoped>
-.gallery__film {
-  margin-top: 0.75rem;
-  width: min(100%, 540px);
-}
-
-.gallery__film-frame {
-  position: relative;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  background: #22101d;
-}
-
-.gallery__film-frame video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.gallery__film-hint {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 0.3rem 0.8rem;
-  border-radius: var(--radius-pill);
-  background: rgba(47, 24, 41, 0.72);
-  color: #fff;
-  font-size: 0.78rem;
-  letter-spacing: 0.05em;
-  pointer-events: none;
-}
-
 .gallery__grid {
   position: relative;
   z-index: var(--layer-section-content);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: clamp(1.25rem, 2.4vw, 1.85rem);
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: clamp(1.3rem, 2.4vw, 1.9rem);
 }
 
 .memory-card {
@@ -166,7 +129,7 @@ const showNextMemory = () => {
   transform: translateY(24px);
   transition:
     opacity 0.5s ease,
-    transform 0.4s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s ease,
     border-color 0.3s ease;
 }
@@ -178,7 +141,7 @@ const showNextMemory = () => {
 
 .memory-card:hover {
   transform: translateY(-5px);
-  border-color: var(--border-strong);
+  border-color: var(--border-gold);
   box-shadow: var(--shadow-elevated);
 }
 
@@ -208,34 +171,52 @@ const showNextMemory = () => {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .memory-card:hover .memory-card__media img {
   transform: scale(1.05);
 }
 
+.memory-card__index {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 252, 0.84);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--primary-dark);
+}
+
 .memory-card__zoom-hint {
   position: absolute;
   bottom: 0.75rem;
   right: 0.75rem;
-  padding: 0.3rem 0.75rem;
+  padding: 0.3rem 0.78rem;
   border-radius: var(--radius-pill);
-  background: rgba(47, 24, 41, 0.72);
+  background: rgba(43, 22, 35, 0.72);
+  backdrop-filter: blur(6px);
   color: #fff;
   font-size: 0.76rem;
   letter-spacing: 0.06em;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .memory-card:hover .memory-card__zoom-hint,
 .memory-card__trigger:focus-visible .memory-card__zoom-hint {
   opacity: 1;
+  transform: translateY(0);
 }
 
 .memory-card__body {
-  padding: 1.25rem 1.35rem 1.4rem;
+  padding: 1.25rem 1.4rem 1.45rem;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -243,7 +224,7 @@ const showNextMemory = () => {
 }
 
 .memory-card__title {
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-dark);
 }
@@ -251,7 +232,7 @@ const showNextMemory = () => {
 .memory-card__caption {
   font-size: 0.92rem;
   color: var(--text-body);
-  line-height: 1.75;
+  line-height: 1.78;
 }
 
 .memory-card__link {

@@ -15,16 +15,28 @@
         autofocus
         @click="close"
       >
-        ×
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            d="M6 6l12 12M18 6L6 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
       </button>
 
       <div class="lightbox__media">
-        <img :src="memory.image" :alt="memory.alt" />
+        <transition name="lightbox-photo" mode="out-in">
+          <img :key="memory.id" :src="memory.image" :alt="memory.alt" />
+        </transition>
       </div>
 
       <div class="lightbox__body">
         <div class="lightbox__meta">
-          <span class="lightbox__counter">{{ currentIndex + 1 }} / {{ total }}</span>
+          <span class="lightbox__counter">
+            {{ String(currentIndex + 1).padStart(2, '0') }} / {{ String(total).padStart(2, '0') }}
+          </span>
         </div>
 
         <h1 id="lightbox-title" class="lightbox__title">{{ memory.title }}</h1>
@@ -171,10 +183,10 @@ watch(
 .lightbox {
   margin: auto;
   padding: 0;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-gold);
   border-radius: 28px;
   background: var(--surface-elevated);
-  box-shadow: 0 36px 96px rgba(47, 24, 41, 0.28);
+  box-shadow: 0 36px 96px rgba(43, 22, 35, 0.3);
   width: min(92vw, 940px);
   max-height: min(90vh, 760px);
   overflow: auto;
@@ -202,7 +214,7 @@ watch(
 }
 
 .lightbox::backdrop {
-  background: rgba(34, 15, 29, 0.62);
+  background: rgba(34, 15, 29, 0.64);
   backdrop-filter: blur(8px);
 }
 
@@ -222,10 +234,8 @@ watch(
   height: 40px;
   border-radius: 50%;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--text-dark);
-  font-size: 1.5rem;
-  line-height: 1;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -241,7 +251,7 @@ watch(
 }
 
 .lightbox__media {
-  background: #22101d;
+  background: #21101c;
   display: grid;
   place-items: center;
   min-height: 320px;
@@ -254,6 +264,16 @@ watch(
   max-height: min(85vh, 680px);
   object-fit: contain;
   display: block;
+}
+
+.lightbox-photo-enter-active,
+.lightbox-photo-leave-active {
+  transition: opacity 0.22s ease;
+}
+
+.lightbox-photo-enter-from,
+.lightbox-photo-leave-to {
+  opacity: 0;
 }
 
 .lightbox__body {
@@ -271,10 +291,11 @@ watch(
 .lightbox__counter {
   font-family: var(--font-serif);
   font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.14em;
   color: var(--primary-dark);
   background: var(--primary-soft);
-  padding: 0.25rem 0.75rem;
+  padding: 0.25rem 0.78rem;
   border-radius: var(--radius-pill);
 }
 
@@ -286,7 +307,7 @@ watch(
 .lightbox__caption {
   color: var(--text-body);
   font-size: 0.98rem;
-  line-height: 1.85;
+  line-height: 1.88;
 }
 
 .lightbox__actions {

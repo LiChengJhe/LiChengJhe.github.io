@@ -1,30 +1,24 @@
 <template>
   <section id="wishes" class="section-shell wishes" aria-labelledby="wishes-title">
     <article ref="cardRef" class="wish-card">
-      <header class="section-header wish-card__header">
-        <span class="eyebrow">{{ WISH_CONTENT.eyebrow }}</span>
-        <h2 id="wishes-title">{{ WISH_CONTENT.title }}</h2>
-        <p>{{ WISH_CONTENT.tagline }}</p>
-      </header>
+      <SectionHeader
+        :eyebrow="WISH_CONTENT.eyebrow"
+        :title="WISH_CONTENT.title"
+        :subtitle="WISH_CONTENT.tagline"
+        heading-id="wishes-title"
+        compact
+      />
 
       <p class="wish-card__intro">
         {{ WISH_CONTENT.intro }}
       </p>
 
-      <div class="wish-card__media">
-        <div class="wish-card__video-frame">
-          <video
-            :src="WISH_CONTENT.videoSrc"
-            autoplay
-            muted
-            loop
-            playsinline
-            controls
-            preload="metadata"
-          ></video>
-          <span class="wish-card__video-hint">{{ WISH_CONTENT.videoHint }}</span>
-        </div>
-      </div>
+      <MediaFilmFrame
+        :src="WISH_CONTENT.videoSrc"
+        label="生日願望影片"
+        :hint="WISH_CONTENT.videoHint"
+        max-width="460px"
+      />
 
       <div class="wish-card__letter" aria-live="polite">
         <p
@@ -41,7 +35,9 @@
         class="wish-card__divider"
         :class="{ 'is-visible': closingVisible }"
         aria-hidden="true"
-      ></div>
+      >
+        <span class="wish-card__divider-ornament">✦</span>
+      </div>
 
       <p class="wish-card__closing" :class="{ 'is-visible': closingVisible }">
         —— {{ WISH_CONTENT.closingLine }}
@@ -52,6 +48,8 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
+import SectionHeader from './SectionHeader.vue';
+import MediaFilmFrame from './MediaFilmFrame.vue';
 import { WISH_CONTENT } from '../data/wishes';
 
 const cardRef = ref(null);
@@ -74,7 +72,7 @@ const startRevealSequence = () => {
   }
 
   const baseDelay = 200;
-  const stepDelay = 650;
+  const stepDelay = 600;
 
   WISH_CONTENT.paragraphs.forEach((_, index) => {
     const id = window.setTimeout(() => {
@@ -85,7 +83,7 @@ const startRevealSequence = () => {
 
   const closingId = window.setTimeout(() => {
     closingVisible.value = true;
-  }, baseDelay + WISH_CONTENT.paragraphs.length * stepDelay + 250);
+  }, baseDelay + WISH_CONTENT.paragraphs.length * stepDelay + 220);
   timers.push(closingId);
 };
 
@@ -124,73 +122,45 @@ onBeforeUnmount(() => {
   position: relative;
   z-index: var(--layer-section-content);
   width: min(760px, 100%);
-  padding: clamp(2rem, 5vw, 3.6rem);
+  padding: clamp(2.2rem, 5vw, 3.8rem);
   border-radius: 30px;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border-subtle);
+  background: linear-gradient(170deg, #ffffff, #fff9fb);
+  border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-card);
   display: grid;
   gap: 1.75rem;
   text-align: center;
 }
 
-.wish-card__header {
-  margin-bottom: 0;
+/* Handcrafted stationery inner double-hairline border */
+.wish-card::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 22px;
+  border: 1px solid rgba(196, 147, 101, 0.22);
+  pointer-events: none;
 }
 
 .wish-card__intro {
-  max-width: 52ch;
+  max-width: 50ch;
   margin: 0 auto;
   color: var(--text-muted);
   font-size: 0.96rem;
   line-height: 1.9;
 }
 
-.wish-card__media {
-  width: min(100%, 460px);
-  margin: 0 auto;
-}
-
-.wish-card__video-frame {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  background: #22101d;
-}
-
-.wish-card__video-frame video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.wish-card__video-hint {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 0.28rem 0.75rem;
-  border-radius: var(--radius-pill);
-  background: rgba(47, 24, 41, 0.72);
-  color: #fff;
-  font-size: 0.78rem;
-  letter-spacing: 0.05em;
-  pointer-events: none;
-}
-
 .wish-card__letter {
   display: grid;
-  gap: 1.15rem;
-  max-width: 52ch;
-  margin: 0 auto;
+  gap: 1.2rem;
+  max-width: 48ch;
+  margin: 0.25rem auto 0;
 }
 
 .wish-card__paragraph {
   font-family: var(--font-serif);
-  font-size: clamp(1.04rem, 1.8vw, 1.16rem);
-  line-height: 2;
+  font-size: clamp(1.06rem, 1.8vw, 1.18rem);
+  line-height: 2.05;
   color: var(--text-dark);
   opacity: 0;
   transform: translateY(14px);
@@ -203,23 +173,42 @@ onBeforeUnmount(() => {
 }
 
 .wish-card__divider {
-  height: 1px;
-  width: min(220px, 60%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: min(240px, 65%);
   margin: 0 auto;
-  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
   opacity: 0;
-  transform: scaleX(0.4);
+  transform: scaleX(0.5);
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
+.wish-card__divider::before,
+.wish-card__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold));
+}
+
+.wish-card__divider::after {
+  background: linear-gradient(90deg, var(--accent-gold), transparent);
+}
+
+.wish-card__divider-ornament {
+  font-size: 0.82rem;
+  color: var(--accent-gold);
+}
+
 .wish-card__divider.is-visible {
-  opacity: 0.85;
+  opacity: 0.9;
   transform: scaleX(1);
 }
 
 .wish-card__closing {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--primary-dark);

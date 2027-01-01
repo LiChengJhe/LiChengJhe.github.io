@@ -24,6 +24,7 @@
     </main>
 
     <footer class="page__footer">
+      <span class="page__footer-ornament" aria-hidden="true">✦</span>
       <p>Made with love for 鮭魚子 · 2025.10.23</p>
     </footer>
   </div>
@@ -62,19 +63,27 @@ const scrollToTimeline = () => {
   z-index: var(--layer-section-content);
   width: min(1160px, 100%);
   margin: 0 auto;
-  padding: clamp(1rem, 2.5vw, 1.8rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 5rem);
+  padding: clamp(1rem, 2.5vw, 1.8rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 4.8rem);
   display: grid;
-  gap: clamp(2.4rem, 5vw, 4.2rem);
+  gap: clamp(2.5rem, 5vw, 4.4rem);
 }
 
 .page__footer {
   position: relative;
   z-index: var(--layer-section-content);
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
   text-align: center;
-  padding: 0 1.5rem 2.5rem;
+  padding: 0 1.5rem 2.8rem;
   font-family: var(--font-serif);
-  font-size: 0.92rem;
-  letter-spacing: 0.14em;
+  font-size: 0.94rem;
+  letter-spacing: 0.16em;
   color: var(--text-muted);
+}
+
+.page__footer-ornament {
+  font-size: 0.8rem;
+  color: var(--accent-gold);
 }
 </style>

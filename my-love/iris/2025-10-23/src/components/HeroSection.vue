@@ -1,9 +1,6 @@
 <template>
   <section id="hero" class="section-shell hero" aria-labelledby="hero-title">
-    <div class="hero__ambient" aria-hidden="true">
-      <span class="hero__glow hero__glow--rose"></span>
-      <span class="hero__glow hero__glow--gold"></span>
-    </div>
+    <AmbientGlow />
 
     <div class="hero__grid">
       <div class="hero__content">
@@ -49,17 +46,19 @@
           <div class="hero__photo-stage">
             <transition name="photo-fade" mode="out-in">
               <img
-                :key="currentPhotoIndex"
+                :key="currentIndex"
                 class="hero__photo"
                 :src="currentPhoto"
                 alt="屬於我們的生日回憶剪影"
+                fetchpriority="high"
               />
             </transition>
           </div>
 
           <div class="hero__controls">
             <span class="hero__photo-count" aria-live="off">
-              {{ currentPhotoIndex + 1 }} / {{ HERO_PHOTOS.length }}
+              {{ String(currentIndex + 1).padStart(2, '0') }} /
+              {{ String(HERO_PHOTOS.length).padStart(2, '0') }}
             </span>
 
             <div class="hero__control-buttons">
@@ -67,25 +66,48 @@
                 type="button"
                 class="hero__ctrl-btn"
                 aria-label="上一張精選照片"
-                @click="prevPhoto"
+                @click="prev"
               >
-                ←
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path
+                    d="M15 6l-6 6 6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </button>
               <button
                 type="button"
                 class="hero__ctrl-btn"
-                :aria-label="isSlideshowPaused ? '繼續自動輪播' : '暫停自動輪播'"
-                @click="toggleSlideshow"
+                :aria-label="isPaused ? '繼續自動輪播' : '暫停自動輪播'"
+                @click="togglePause"
               >
-                {{ isSlideshowPaused ? '▶' : '❚❚' }}
+                <svg v-if="isPaused" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                  <path d="M8 5.5v13l10-6.5z" fill="currentColor" />
+                </svg>
+                <svg v-else viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+                  <path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z" fill="currentColor" />
+                </svg>
               </button>
               <button
                 type="button"
                 class="hero__ctrl-btn"
                 aria-label="下一張精選照片"
-                @click="nextPhoto"
+                @click="next"
               >
-                →
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path
+                    d="M9 6l6 6-6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
               </button>
             </div>
           </div>
@@ -100,8 +122,10 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import AmbientGlow from './AmbientGlow.vue';
 import { HERO_COPY, HERO_DATES, HERO_PHOTOS } from '../data/hero';
+import { useDateDurations } from '../composables/useDateDurations';
+import { useSlideshow } from '../composables/useSlideshow';
 
 defineProps({
   nickname: {
@@ -120,112 +144,20 @@ defineProps({
 
 defineEmits(['start-journey', 'toggle-audio']);
 
-const PHOTO_INTERVAL_MS = 5000;
-const MS_PER_DAY = 1000 * 60 * 60 * 24;
-
-const currentPhotoIndex = ref(0);
-const isSlideshowPaused = ref(false);
-const now = ref(new Date());
-
-let photoTimerId = null;
-let clockTimerId = null;
-
-const currentPhoto = computed(() => HERO_PHOTOS[currentPhotoIndex.value]);
-
-const formatDuration = (fromDate, currentDate) => {
-  const totalDays = Math.max(0, Math.floor((currentDate - fromDate) / MS_PER_DAY));
-  const years = Math.floor(totalDays / 365);
-  const days = totalDays % 365;
-  return years > 0 ? `${years} 年 ${days} 天` : `${days} 天`;
-};
-
-const knownDuration = computed(() => formatDuration(HERO_DATES.knownSince, now.value));
-const togetherDuration = computed(() => formatDuration(HERO_DATES.togetherSince, now.value));
-
-const nextPhoto = () => {
-  currentPhotoIndex.value = (currentPhotoIndex.value + 1) % HERO_PHOTOS.length;
-};
-
-const prevPhoto = () => {
-  currentPhotoIndex.value =
-    (currentPhotoIndex.value - 1 + HERO_PHOTOS.length) % HERO_PHOTOS.length;
-};
-
-const stopSlideshowTimer = () => {
-  if (photoTimerId) {
-    window.clearInterval(photoTimerId);
-    photoTimerId = null;
-  }
-};
-
-const startSlideshowTimer = () => {
-  stopSlideshowTimer();
-  if (isSlideshowPaused.value) return;
-  photoTimerId = window.setInterval(nextPhoto, PHOTO_INTERVAL_MS);
-};
-
-const toggleSlideshow = () => {
-  isSlideshowPaused.value = !isSlideshowPaused.value;
-  if (isSlideshowPaused.value) {
-    stopSlideshowTimer();
-  } else {
-    startSlideshowTimer();
-  }
-};
-
-onMounted(() => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
-    isSlideshowPaused.value = true;
-  } else {
-    startSlideshowTimer();
-  }
-
-  clockTimerId = window.setInterval(() => {
-    now.value = new Date();
-  }, 60_000);
-});
-
-onBeforeUnmount(() => {
-  stopSlideshowTimer();
-  if (clockTimerId) {
-    window.clearInterval(clockTimerId);
-    clockTimerId = null;
-  }
-});
+const { knownDuration, togetherDuration } = useDateDurations(HERO_DATES);
+const {
+  currentIndex,
+  currentItem: currentPhoto,
+  isPaused,
+  next,
+  prev,
+  togglePause
+} = useSlideshow(HERO_PHOTOS, 5000);
 </script>
 
 <style scoped>
 .hero {
-  margin-block-start: clamp(1rem, 2.5vw, 2rem);
-}
-
-.hero__ambient {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: var(--layer-section-bg);
-}
-
-.hero__glow {
-  position: absolute;
-  width: clamp(240px, 34vw, 420px);
-  height: clamp(240px, 34vw, 420px);
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.55;
-}
-
-.hero__glow--rose {
-  top: -15%;
-  left: -8%;
-  background: radial-gradient(circle, rgba(249, 192, 214, 0.72), transparent 70%);
-}
-
-.hero__glow--gold {
-  bottom: -18%;
-  right: -8%;
-  background: radial-gradient(circle, rgba(246, 224, 194, 0.62), transparent 70%);
+  margin-block-start: clamp(0.75rem, 2vw, 1.5rem);
 }
 
 .hero__grid {
@@ -233,7 +165,7 @@ onBeforeUnmount(() => {
   z-index: var(--layer-section-content);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-  gap: clamp(2.2rem, 5vw, 4rem);
+  gap: clamp(2.2rem, 5vw, 4.2rem);
   align-items: center;
 }
 
@@ -245,65 +177,67 @@ onBeforeUnmount(() => {
 
 .hero__intro {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.16rem;
   font-weight: 600;
   color: var(--primary-dark);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .hero__title {
-  font-size: clamp(2.4rem, 4.8vw, 3.65rem);
+  font-size: clamp(2.45rem, 4.8vw, 3.7rem);
   font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.12;
+  letter-spacing: 0.015em;
+  line-height: 1.1;
   color: var(--text-dark);
 }
 
 .hero__metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: 0.9rem;
   width: 100%;
-  max-width: 440px;
+  max-width: 450px;
 }
 
 .hero__metric-card {
+  position: relative;
   display: grid;
-  gap: 0.2rem;
-  padding: 0.85rem 1.05rem;
+  gap: 0.25rem;
+  padding: 0.9rem 1.1rem;
   border-radius: 18px;
   background: var(--surface-elevated);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 8px 20px rgba(82, 34, 62, 0.05);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 8px 22px rgba(72, 28, 52, 0.05);
 }
 
 .hero__metric-label {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .hero__metric-value {
   font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 2vw, 1.38rem);
+  font-size: clamp(1.2rem, 2vw, 1.44rem);
   font-weight: 700;
-  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-dark);
   letter-spacing: 0.04em;
 }
 
 .hero__subtitle {
   color: var(--text-body);
   font-size: 0.98rem;
-  line-height: 1.9;
-  max-width: 48ch;
+  line-height: 1.95;
+  max-width: 46ch;
 }
 
 .hero__signature {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   font-weight: 600;
   color: var(--primary-dark);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
 }
 
 .hero__cta {
@@ -319,12 +253,15 @@ onBeforeUnmount(() => {
 }
 
 .hero__frame {
-  width: min(100%, 360px);
-  padding: 1.15rem;
+  position: relative;
+  width: min(100%, 368px);
+  padding: 1.2rem 1.2rem 1.35rem;
   border-radius: 30px;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-elevated);
+  background: linear-gradient(160deg, #ffffff, #fff7f9);
+  border: 1px solid var(--border-gold);
+  box-shadow:
+    var(--shadow-elevated),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   display: grid;
   gap: 0.95rem;
 }
@@ -333,9 +270,10 @@ onBeforeUnmount(() => {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
   background: #f5e6ed;
+  box-shadow: inset 0 0 0 1px rgba(43, 22, 35, 0.06);
 }
 
 .hero__photo {
@@ -369,44 +307,49 @@ onBeforeUnmount(() => {
 
 .hero__photo-count {
   font-family: var(--font-serif);
-  font-size: 0.9rem;
-  letter-spacing: 0.1em;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
   color: var(--text-muted);
 }
 
 .hero__control-buttons {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.42rem;
 }
 
 .hero__ctrl-btn {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--primary-dark);
-  font-size: 0.8rem;
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .hero__ctrl-btn:hover,
 .hero__ctrl-btn:focus-visible {
   background: var(--primary-soft);
   border-color: var(--primary);
+  transform: translateY(-1px);
   outline: none;
 }
 
 .hero__caption {
   text-align: center;
   font-family: var(--font-serif);
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
-  padding-bottom: 0.2rem;
+  letter-spacing: 0.05em;
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--border-subtle);
 }
 
 @media (max-width: 900px) {

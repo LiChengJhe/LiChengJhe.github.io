@@ -1,16 +1,15 @@
 <template>
   <section id="proposal" class="section-shell proposal" aria-labelledby="proposal-title">
-    <div class="proposal__ambient" aria-hidden="true">
-      <span class="proposal__glow proposal__glow--left"></span>
-      <span class="proposal__glow proposal__glow--right"></span>
-    </div>
+    <AmbientGlow />
 
     <div class="proposal__inner">
-      <header class="section-header">
-        <span class="eyebrow">{{ PROPOSAL_COPY.eyebrow }}</span>
-        <h2 id="proposal-title">{{ PROPOSAL_COPY.title }}</h2>
-        <p>{{ PROPOSAL_COPY.subtitle }}</p>
-      </header>
+      <SectionHeader
+        :eyebrow="PROPOSAL_COPY.eyebrow"
+        :title="PROPOSAL_COPY.title"
+        :subtitle="PROPOSAL_COPY.subtitle"
+        heading-id="proposal-title"
+        compact
+      />
 
       <div class="proposal__progress" role="group" aria-label="求婚驚喜進度">
         <div
@@ -48,92 +47,149 @@
       </div>
 
       <div class="proposal__card">
-        <template v-if="step === 1">
-          <h3>Step 1｜打開心裡話</h3>
-          <p class="proposal__lead">點一下，讓我想對妳說的心裡話慢慢展開。</p>
+        <transition name="step-fade" mode="out-in">
+          <div v-if="step === 1" key="step-1" class="proposal__stage">
+            <h3>Step 1｜打開心裡話</h3>
+            <p class="proposal__lead">點一下，讓我想對妳說的心裡話慢慢展開。</p>
 
-          <div class="proposal__actions">
-            <button
-              v-if="!letterOpened"
-              type="button"
-              class="btn btn--primary"
-              @click="revealLetter"
-            >
-              打開專屬妳的信
-            </button>
-          </div>
-
-          <transition name="letter-reveal">
-            <div v-if="letterOpened" class="proposal__letter-wrap">
-              <blockquote class="proposal__letter">
-                {{ PROPOSAL_COPY.letterBody }}
-              </blockquote>
-              <button type="button" class="btn btn--primary" @click="goToStep(2)">
-                前往下一步：收集勇氣 →
+            <div class="proposal__actions">
+              <button
+                v-if="!letterOpened"
+                type="button"
+                class="btn btn--primary"
+                @click="revealLetter"
+              >
+                打開專屬妳的信
               </button>
             </div>
-          </transition>
-        </template>
 
-        <template v-else-if="step === 2">
-          <h3>Step 2｜收集勇氣</h3>
-          <p class="proposal__lead">
-            把愛心滑桿往右推，等勇氣滿滿時，就能看到我藏在心裡的驚喜。
-          </p>
-
-          <div class="proposal__slider">
-            <input
-              v-model.number="courage"
-              type="range"
-              min="0"
-              max="100"
-              step="1"
-              aria-label="勇氣值滑桿"
-              :style="sliderStyle"
-              @input="handleCourage"
-            />
-            <span class="proposal__slider-value">{{ courage }}%</span>
+            <transition name="letter-reveal">
+              <div v-if="letterOpened" class="proposal__letter-wrap">
+                <blockquote class="proposal__letter">
+                  {{ PROPOSAL_COPY.letterBody }}
+                </blockquote>
+                <button type="button" class="btn btn--primary" @click="goToStep(2)">
+                  前往下一步：收集勇氣 →
+                </button>
+              </div>
+            </transition>
           </div>
 
-          <p class="proposal__hint" aria-live="polite">
-            現在的勇氣值：{{ courageMessage }}
-          </p>
-
-          <div v-if="courage >= 100" class="proposal__actions">
-            <button type="button" class="btn btn--primary" @click="goToStep(3)">
-              揭開最後的驚喜 →
-            </button>
-          </div>
-        </template>
-
-        <template v-else>
-          <h3>Step 3｜我要跟妳說</h3>
-          <p class="proposal__lead">{{ PROPOSAL_COPY.proposalLead }}</p>
-
-          <div class="proposal__ring" role="img" aria-label="求婚戒指與浪漫符號">
-            <span class="proposal__ring-main" aria-hidden="true">💍</span>
-            <span class="proposal__ring-heart" aria-hidden="true">💖</span>
-            <span class="proposal__ring-spark proposal__ring-spark--a" aria-hidden="true">✦</span>
-            <span class="proposal__ring-spark proposal__ring-spark--b" aria-hidden="true">✦</span>
-          </div>
-
-          <p class="proposal__question">{{ PROPOSAL_COPY.question }}</p>
-
-          <div class="proposal__answers">
-            <button type="button" class="btn btn--primary" @click="acceptProposal">
-              當然願意，牽你一輩子！
-            </button>
-            <button type="button" class="btn btn--secondary" @click="playfulDecline">
-              欸～再撐一下下，想多被你告白幾次！
-            </button>
-          </div>
-
-          <transition name="letter-reveal">
-            <p v-if="replyMessage" class="proposal__reply" aria-live="polite">
-              {{ replyMessage }}
+          <div v-else-if="step === 2" key="step-2" class="proposal__stage">
+            <h3>Step 2｜收集勇氣</h3>
+            <p class="proposal__lead">
+              把愛心滑桿往右推，等勇氣滿滿時，就能看到我藏在心裡的驚喜。
             </p>
-          </transition>
-        </template>
+
+            <div class="proposal__slider">
+              <input
+                v-model.number="courage"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                aria-label="勇氣值滑桿"
+                :style="sliderStyle"
+                @input="handleCourage"
+              />
+              <span class="proposal__slider-value">{{ courage }}%</span>
+            </div>
+
+            <p class="proposal__hint" aria-live="polite">
+              現在的勇氣值：{{ courageMessage }}
+            </p>
+
+            <div v-if="courage >= 100" class="proposal__actions">
+              <button type="button" class="btn btn--primary" @click="goToStep(3)">
+                揭開最後的驚喜 →
+              </button>
+            </div>
+          </div>
+
+          <div v-else key="step-3" class="proposal__stage">
+            <h3>Step 3｜我要跟妳說</h3>
+            <p class="proposal__lead">{{ PROPOSAL_COPY.proposalLead }}</p>
+
+            <div class="proposal__ring" role="img" aria-label="求婚戒指與浪漫徽章">
+              <svg
+                class="proposal__ring-svg"
+                viewBox="0 0 120 120"
+                width="96"
+                height="96"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="ringGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e8c39e" />
+                    <stop offset="50%" stop-color="#c49365" />
+                    <stop offset="100%" stop-color="#a57147" />
+                  </linearGradient>
+                  <linearGradient id="diamondRose" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff7fa" />
+                    <stop offset="55%" stop-color="#f7b7cf" />
+                    <stop offset="100%" stop-color="#d14576" />
+                  </linearGradient>
+                </defs>
+                <!-- Diamond -->
+                <polygon
+                  points="60,16 74,30 60,44 46,30"
+                  fill="url(#diamondRose)"
+                  stroke="#9f2d57"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="M46,30 L74,30 M60,16 L54,30 L60,44 L66,30 Z"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.8)"
+                  stroke-width="1"
+                />
+                <!-- Ring Band -->
+                <circle
+                  cx="60"
+                  cy="72"
+                  r="28"
+                  fill="none"
+                  stroke="url(#ringGold)"
+                  stroke-width="6.5"
+                />
+                <circle
+                  cx="60"
+                  cy="72"
+                  r="28"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.55)"
+                  stroke-width="1.2"
+                  stroke-dasharray="28 150"
+                />
+                <!-- Subtle Heart Accent -->
+                <path
+                  d="M60 66 C60 63.5 56.5 62 55 64.5 C53.5 67 56.5 70 60 73 C63.5 70 66.5 67 65 64.5 C63.5 62 60 63.5 60 66 Z"
+                  fill="#d14576"
+                  opacity="0.88"
+                />
+              </svg>
+              <span class="proposal__ring-spark proposal__ring-spark--a" aria-hidden="true">✦</span>
+              <span class="proposal__ring-spark proposal__ring-spark--b" aria-hidden="true">✦</span>
+            </div>
+
+            <p class="proposal__question">{{ PROPOSAL_COPY.question }}</p>
+
+            <div class="proposal__answers">
+              <button type="button" class="btn btn--primary" @click="acceptProposal">
+                當然願意，牽你一輩子！
+              </button>
+              <button type="button" class="btn btn--secondary" @click="playfulDecline">
+                欸～再撐一下下，想多被你告白幾次！
+              </button>
+            </div>
+
+            <transition name="letter-reveal">
+              <p v-if="replyMessage" class="proposal__reply" aria-live="polite">
+                {{ replyMessage }}
+              </p>
+            </transition>
+          </div>
+        </transition>
       </div>
     </div>
 
@@ -150,6 +206,9 @@
 
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue';
+import AmbientGlow from './AmbientGlow.vue';
+import SectionHeader from './SectionHeader.vue';
+import { useConfetti } from '../composables/useConfetti';
 import { getCourageMessage, PROPOSAL_COPY, PROPOSAL_STEPS } from '../data/proposal';
 
 const step = ref(1);
@@ -157,18 +216,10 @@ const maxUnlockedStep = ref(1);
 const letterOpened = ref(false);
 const courage = ref(0);
 const replyMessage = ref('');
-const confettiPieces = ref([]);
 
-const timers = new Set();
+const { pieces: confettiPieces, launch: launchConfetti } = useConfetti();
 
-const schedule = (fn, delay) => {
-  const id = window.setTimeout(() => {
-    timers.delete(id);
-    fn();
-  }, delay);
-  timers.add(id);
-  return id;
-};
+let autoAdvanceTimerId = null;
 
 const stepProgress = computed(() => {
   const ratio = (step.value - 1) / (PROPOSAL_STEPS.length - 1);
@@ -178,7 +229,7 @@ const stepProgress = computed(() => {
 const sliderStyle = computed(() => {
   const value = Number(courage.value) || 0;
   return {
-    background: `linear-gradient(90deg, var(--primary) 0%, #f5a3c2 ${value}%, rgba(216, 74, 124, 0.14) ${value}%, rgba(216, 74, 124, 0.14) 100%)`
+    background: `linear-gradient(90deg, var(--primary) 0%, #f5a3c2 ${value}%, rgba(209, 69, 118, 0.14) ${value}%, rgba(209, 69, 118, 0.14) 100%)`
   };
 });
 
@@ -198,37 +249,14 @@ const revealLetter = () => {
 const handleCourage = () => {
   if (courage.value >= 100 && maxUnlockedStep.value < 3) {
     maxUnlockedStep.value = 3;
-    schedule(() => {
+    if (autoAdvanceTimerId) window.clearTimeout(autoAdvanceTimerId);
+    autoAdvanceTimerId = window.setTimeout(() => {
       if (step.value === 2 && courage.value >= 100) {
         step.value = 3;
       }
+      autoAdvanceTimerId = null;
     }, 1800);
   }
-};
-
-const launchConfetti = () => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const palettes = [
-    'linear-gradient(135deg, #d84a7c, #f48fb1)',
-    'linear-gradient(135deg, #f8bbd0, #fce4ec)',
-    'linear-gradient(135deg, #c7956d, #f3d6b8)'
-  ];
-
-  confettiPieces.value = Array.from({ length: 64 }, (_, index) => ({
-    id: `${Date.now()}-${index}`,
-    style: {
-      left: `${Math.random() * 100}%`,
-      background: palettes[index % palettes.length],
-      animationDelay: `${(Math.random() * 0.9).toFixed(2)}s`,
-      animationDuration: `${(3.6 + Math.random() * 1.8).toFixed(2)}s`,
-      '--confetti-drift': `${Math.round(-40 + Math.random() * 80)}px`
-    }
-  }));
-
-  schedule(() => {
-    confettiPieces.value = [];
-  }, 5600);
 };
 
 const acceptProposal = () => {
@@ -241,47 +269,21 @@ const playfulDecline = () => {
 };
 
 onBeforeUnmount(() => {
-  timers.forEach((id) => window.clearTimeout(id));
-  timers.clear();
+  if (autoAdvanceTimerId) {
+    window.clearTimeout(autoAdvanceTimerId);
+    autoAdvanceTimerId = null;
+  }
 });
 </script>
 
 <style scoped>
-.proposal__ambient {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: var(--layer-section-bg);
-}
-
-.proposal__glow {
-  position: absolute;
-  width: clamp(220px, 32vw, 380px);
-  height: clamp(220px, 32vw, 380px);
-  border-radius: 50%;
-  filter: blur(56px);
-  opacity: 0.5;
-}
-
-.proposal__glow--left {
-  top: -12%;
-  left: -8%;
-  background: radial-gradient(circle, rgba(249, 192, 214, 0.72), transparent 70%);
-}
-
-.proposal__glow--right {
-  bottom: -15%;
-  right: -8%;
-  background: radial-gradient(circle, rgba(243, 214, 184, 0.65), transparent 70%);
-}
-
 .proposal__inner {
   position: relative;
   z-index: var(--layer-section-content);
   max-width: 720px;
   margin: 0 auto;
   display: grid;
-  gap: 2rem;
+  gap: 2.1rem;
 }
 
 .proposal__progress {
@@ -293,7 +295,7 @@ onBeforeUnmount(() => {
   position: relative;
   height: 6px;
   border-radius: var(--radius-pill);
-  background: rgba(216, 74, 124, 0.14);
+  background: rgba(209, 69, 118, 0.13);
   overflow: hidden;
 }
 
@@ -301,7 +303,7 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--primary), #f095b6);
+  background: linear-gradient(90deg, var(--accent-gold), var(--primary));
   transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -330,16 +332,16 @@ onBeforeUnmount(() => {
 }
 
 .proposal__step-num {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   display: grid;
   place-items: center;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -356,7 +358,7 @@ onBeforeUnmount(() => {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 8px 20px rgba(216, 74, 124, 0.3);
+  box-shadow: 0 8px 20px rgba(209, 69, 118, 0.3);
 }
 
 .proposal__step-label {
@@ -366,18 +368,21 @@ onBeforeUnmount(() => {
 }
 
 .proposal__card {
-  padding: clamp(2rem, 5vw, 3.2rem);
+  padding: clamp(2.1rem, 5vw, 3.3rem);
   border-radius: 28px;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border-subtle);
+  background: linear-gradient(165deg, #ffffff, #fff9fb);
+  border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-card);
-  display: grid;
-  gap: 1.35rem;
   text-align: center;
 }
 
-.proposal__card h3 {
-  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+.proposal__stage {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.proposal__stage h3 {
+  font-size: clamp(1.32rem, 2.5vw, 1.68rem);
   color: var(--primary-dark);
 }
 
@@ -385,7 +390,7 @@ onBeforeUnmount(() => {
   color: var(--text-body);
   max-width: 48ch;
   margin: 0 auto;
-  line-height: 1.85;
+  line-height: 1.88;
 }
 
 .proposal__actions {
@@ -400,13 +405,13 @@ onBeforeUnmount(() => {
 }
 
 .proposal__letter {
-  padding: clamp(1.35rem, 3vw, 1.8rem);
+  padding: clamp(1.35rem, 3vw, 1.85rem);
   border-radius: 20px;
-  background: rgba(252, 238, 243, 0.55);
-  border: 1px solid var(--border-subtle);
+  background: linear-gradient(145deg, rgba(252, 238, 243, 0.65), rgba(255, 250, 248, 0.72));
+  border: 1px solid var(--border-gold);
   font-family: var(--font-serif);
   font-size: 1.08rem;
-  line-height: 1.9;
+  line-height: 1.95;
   color: var(--text-dark);
   max-width: 46ch;
 }
@@ -443,7 +448,7 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   border: 3px solid #fff;
-  box-shadow: 0 4px 14px rgba(216, 74, 124, 0.35);
+  box-shadow: 0 4px 14px rgba(209, 69, 118, 0.35);
 }
 
 .proposal__slider input[type='range']::-moz-range-thumb {
@@ -452,13 +457,14 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   border: 3px solid #fff;
-  box-shadow: 0 4px 14px rgba(216, 74, 124, 0.35);
+  box-shadow: 0 4px 14px rgba(209, 69, 118, 0.35);
 }
 
 .proposal__slider-value {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--primary-dark);
 }
 
@@ -475,37 +481,32 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 35%, #fff, rgba(249, 200, 218, 0.36));
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 20px 50px rgba(216, 74, 124, 0.2);
+  background: radial-gradient(circle at 50% 32%, #ffffff, rgba(249, 200, 218, 0.34));
+  border: 1px solid var(--border-gold);
+  box-shadow:
+    0 20px 50px rgba(209, 69, 118, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-.proposal__ring-main {
-  font-size: 4rem;
-  line-height: 1;
-}
-
-.proposal__ring-heart {
-  position: absolute;
-  bottom: 18px;
-  right: 22px;
-  font-size: 1.65rem;
+.proposal__ring-svg {
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(159, 45, 87, 0.18));
 }
 
 .proposal__ring-spark {
   position: absolute;
   color: var(--accent-gold);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .proposal__ring-spark--a {
   top: 22px;
-  left: 28px;
+  left: 26px;
 }
 
 .proposal__ring-spark--b {
   top: 32px;
-  right: 30px;
+  right: 28px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -530,7 +531,7 @@ onBeforeUnmount(() => {
 }
 
 .proposal__reply {
-  padding: 1rem 1.4rem;
+  padding: 1rem 1.45rem;
   border-radius: 18px;
   background: rgba(252, 238, 243, 0.72);
   border: 1px solid var(--border-strong);
@@ -541,11 +542,15 @@ onBeforeUnmount(() => {
   margin: 0 auto;
 }
 
+.step-fade-enter-active,
+.step-fade-leave-active,
 .letter-reveal-enter-active,
 .letter-reveal-leave-active {
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.32s ease, transform 0.32s ease;
 }
 
+.step-fade-enter-from,
+.step-fade-leave-to,
 .letter-reveal-enter-from,
 .letter-reveal-leave-to {
   opacity: 0;
