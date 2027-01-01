@@ -1,115 +1,52 @@
 <template>
   <div class="page">
     <FloatingHearts />
+    <FloatingNav :is-playing="isPlaying" @toggle-audio="toggleAudio" />
 
-    <main>
-      <section>
-        <HeroSection nickname="鮭魚子" signature="存摺子" @start-journey="scrollToTimeline" @play-melody="playMelody" />
-      </section>
+    <main class="page__main">
+      <HeroSection
+        nickname="鮭魚子"
+        signature="存摺子"
+        :is-playing="isPlaying"
+        @start-journey="scrollToTimeline"
+        @toggle-audio="toggleAudio"
+      />
 
-
-      <div ref="timelineWrapper">
-        <section :class="{ 'section--under-lightbox': isLightboxOpen }">
-          <LoveTimeline />
-        </section>
+      <div ref="timelineAnchor">
+        <LoveTimeline />
       </div>
 
-      <section>
-        <MemoryGallery
-          @lightbox-open="handleLightboxOpen"
-          @lightbox-close="handleLightboxClose"
-        />
-      </section>
+      <MemoryGallery />
 
-      <section :class="{ 'section--under-lightbox': isLightboxOpen }">
-        <WishSection />
-      </section>
+      <WishSection />
 
-      <section :class="{ 'section--under-lightbox': isLightboxOpen }">
-        <ProposalInteractive />
-      </section>
-
-
+      <ProposalInteractive />
     </main>
+
+    <footer class="page__footer">
+      <p>Made with love for 鮭魚子 · 2025.10.23</p>
+    </footer>
   </div>
 </template>
 
 <script setup>
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { ref } from 'vue';
 import FloatingHearts from './components/FloatingHearts.vue';
+import FloatingNav from './components/FloatingNav.vue';
 import HeroSection from './components/HeroSection.vue';
 import LoveTimeline from './components/LoveTimeline.vue';
 import MemoryGallery from './components/MemoryGallery.vue';
 import WishSection from './components/WishSection.vue';
 import ProposalInteractive from './components/ProposalInteractive.vue';
+import { useAudioPlayer } from './composables/useAudioPlayer';
 import melodySrc from './assets/audio/melody.mp3';
 
-const timelineWrapper = ref(null);
-const isLightboxOpen = ref(false);
-let audioContext;
-let audioElement;
-let audioSource;
+const timelineAnchor = ref(null);
+const { isPlaying, toggle: toggleAudio } = useAudioPlayer(melodySrc);
 
 const scrollToTimeline = () => {
-  timelineWrapper.value?.scrollIntoView({ behavior: 'smooth' });
+  timelineAnchor.value?.scrollIntoView({ behavior: 'smooth' });
 };
-
-const handleLightboxOpen = () => {
-  isLightboxOpen.value = true;
-};
-
-const handleLightboxClose = () => {
-  isLightboxOpen.value = false;
-};
-
-const playMelody = async () => {
-  try {
-    if (!audioContext) {
-      audioContext = new AudioContext();
-    }
-
-    if (!audioElement) {
-      audioElement = new Audio(melodySrc);
-      audioElement.preload = 'auto';
-      audioSource = audioContext.createMediaElementSource(audioElement);
-      audioSource.connect(audioContext.destination);
-    }
-
-    if (audioContext.state === 'suspended') {
-      await audioContext.resume();
-    }
-
-    audioElement.currentTime = 0;
-
-    await audioElement.play();
-  } catch (error) {
-    console.warn('音樂播放失敗或 Web Audio 不被支援：', error);
-  }
-};
-
-watch(isLightboxOpen, (value) => {
-  if (typeof document === 'undefined') return;
-  document.body.style.overflow = value ? 'hidden' : '';
-});
-
-onBeforeUnmount(() => {
-  if (audioElement) {
-    audioElement.pause();
-    audioElement.removeAttribute('src');
-    audioElement.load();
-    audioElement = null;
-  }
-
-  if (audioSource) {
-    audioSource.disconnect();
-    audioSource = null;
-  }
-
-  if (audioContext) {
-    audioContext.close();
-    audioContext = null;
-  }
-});
 </script>
 
 <style scoped>
@@ -118,22 +55,26 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
-main {
+.page__main {
   position: relative;
   z-index: var(--layer-section-content);
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: clamp(1rem, 2.5vw, 1.8rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 5rem);
+  display: grid;
+  gap: clamp(2.4rem, 5vw, 4.2rem);
 }
 
-section {
-  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
-  visibility: visible;
-}
-
-.section--under-lightbox {
-  opacity: 0;
-  pointer-events: none;
-  visibility: hidden;
+.page__footer {
+  position: relative;
+  z-index: var(--layer-section-content);
+  text-align: center;
+  padding: 0 1.5rem 2.5rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
 }
 </style>

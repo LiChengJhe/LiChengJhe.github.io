@@ -1,54 +1,85 @@
 :root {
-  --bg-gradient-start: #ffdae2;
-  --bg-gradient-end: #f8f0ff;
-  --primary: #f45d90;
-  --primary-dark: #cc4675;
-  --secondary: #ffc2d6;
-  --text-dark: #331c2e;
-  --text-muted: #6f4c68;
-  --highlight: #ffe6f0;
-  --shadow-color: rgba(244, 93, 144, 0.25);
-  --surface-gradient: linear-gradient(145deg, rgba(255, 240, 248, 0.72), rgba(255, 228, 237, 0.48)); /* 更淡的粉紅色漸層 */
-  --surface-border: rgba(244, 93, 144, 0.08);
-  --layer-app-bg: -10;
-  --layer-section-bg: 0;
-  --layer-section-decor: 5;
+  /* Color Palette — Warm Rose-Gold & Silk Blush Editorial */
+  --bg-top: #fff8fa;
+  --bg-mid: #fceef3;
+  --bg-bottom: #f7edf7;
+
+  --primary: #d84a7c;
+  --primary-dark: #a9325e;
+  --primary-soft: rgba(216, 74, 124, 0.12);
+  --accent-gold: #c7956d;
+  --secondary: #f9c8da;
+
+  --text-dark: #2f1829;
+  --text-body: #52384c;
+  --text-muted: #76586e;
+
+  --surface-card: rgba(255, 255, 255, 0.82);
+  --surface-elevated: rgba(255, 255, 255, 0.94);
+  --surface-section: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.78),
+    rgba(255, 240, 246, 0.62)
+  );
+  --border-subtle: rgba(216, 74, 124, 0.14);
+  --border-strong: rgba(216, 74, 124, 0.28);
+
+  --shadow-soft: 0 20px 56px rgba(82, 34, 62, 0.08);
+  --shadow-card: 0 18px 44px rgba(169, 50, 94, 0.1);
+  --shadow-elevated: 0 28px 72px rgba(169, 50, 94, 0.16);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+  --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', sans-serif;
+
+  /* Radii & Spacing */
+  --radius-section: clamp(24px, 3vw, 40px);
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  /* Stacking Layers */
+  --layer-app-bg: 0;
+  --layer-section-bg: 1;
+  --layer-section-decor: 2;
   --layer-section-content: 10;
-  --layer-floating-ui: 40;
-  --layer-overlay: 80;
-  --layer-modal: 120;
-  /*
-    Layer tokens map to shared stacking contexts:
-    - app-bg: global background animations (e.g. floating hearts)
-    - section-bg: decorative gradients/halos anchored to sections
-    - section-decor: particles or accents that sit above backgrounds but under content
-    - section-content: interactive and textual content blocks
-    - floating-ui: ephemeral effects like confetti that should overlay content
-    - overlay: reserved for intermediate overlays (currently unused)
-    - modal: blocking dialogs/lightboxes that must sit on top of everything else
-  */
+  --layer-nav: 40;
+  --layer-floating-ui: 60;
+
   font-size: 16px;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
-  color: var(--text-dark);
-  background: linear-gradient(180deg, var(--bg-gradient-start), var(--bg-gradient-end));
-  min-height: 100vh;
-  overflow-x: hidden;
+html {
+  scroll-behavior: smooth;
 }
 
-main {
-  display: grid;
-  gap: clamp(3rem, 6vw, 6rem);
-  max-width: 1200px;
-  margin: 0 auto;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
 }
 
 a {
@@ -58,52 +89,173 @@ a {
 
 button {
   font-family: inherit;
-}
-
-section {
-  padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 8vw, 8rem);
-  position: relative;
+  color: inherit;
 }
 
 h1,
- h2,
- h3 {
-  font-family: 'Playfair Display', 'Noto Serif TC', serif;
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--text-dark);
   letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+/* Shared Section Container */
+.section-shell {
+  position: relative;
+  border-radius: var(--radius-section);
+  padding: clamp(2.5rem, 5.5vw, 5rem) clamp(1.4rem, 5vw, 4.5rem);
+  background: var(--surface-section);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.section-header {
+  position: relative;
+  z-index: var(--layer-section-content);
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto clamp(2.2rem, 4.5vw, 3.4rem);
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+}
+
+.section-header h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  font-weight: 700;
   color: var(--text-dark);
 }
 
-.btn-primary:focus-visible,
-.btn-secondary:focus-visible {
-  outline: 3px solid rgba(51, 28, 46, 0.35);
-  outline-offset: 4px;
+.section-header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
-.fade-up {
-  opacity: 0;
-  transform: translateY(30px);
-  animation: fadeUp 0.8s ease forwards;
+/* Editorial Eyebrow Label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary-dark);
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold));
+}
+
+.eyebrow::after {
+  background: linear-gradient(90deg, var(--accent-gold), transparent);
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  padding: 0.82rem 1.75rem;
+  font-size: 0.96rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(216, 74, 124, 0.3);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(216, 74, 124, 0.38);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+.btn--secondary {
+  background: var(--surface-elevated);
+  color: var(--primary-dark);
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 24px rgba(82, 34, 62, 0.06);
+}
+
+.btn--secondary:hover {
+  transform: translateY(-2px);
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 14px 30px rgba(216, 74, 124, 0.14);
+}
+
+.btn--secondary:active {
+  transform: translateY(0);
+}
+
+/* Native Modal Dialog Scroll Containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Shared Keyframes */
+@keyframes floatPetalUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--particle-opacity, 0.35);
+  }
+  88% {
+    opacity: var(--particle-opacity, 0.35);
+  }
+  100% {
+    transform: translate3d(var(--drift, 12px), -105vh, 0);
+    opacity: 0;
+  }
 }
 
 @keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-@keyframes floatSlow {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.text-shadow {
-  text-shadow: 0 18px 30px var(--shadow-color);
 }
