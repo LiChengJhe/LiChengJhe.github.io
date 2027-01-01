@@ -1,13 +1,15 @@
 <template>
-  <article ref="nodeRoot" class="node" :class="`node--${node.type}`" tabindex="-1">
-    <div class="node__layout" :class="{ 'node__layout--with-media': node.memory }">
+  <article
+    ref="nodeRoot"
+    class="node"
+    :class="`node--${node.type}`"
+    tabindex="-1"
+  >
+    <div class="node__layout" :class="{ 'node__layout--with-media': Boolean(node.memory) }">
       <div class="node__main">
         <header class="node__header">
-          <p class="node__eyebrow">
-            <span class="node__eyebrow-dot" aria-hidden="true"></span>
-            日式櫻花結緣篇
-          </p>
-          <h1 class="node__title">{{ node.title }}</h1>
+          <p class="node__eyebrow">{{ chapterLabel }}</p>
+          <h2 class="node__title">{{ node.title }}</h2>
           <p v-if="node.subtitle" class="node__subtitle">{{ node.subtitle }}</p>
         </header>
 
@@ -33,6 +35,8 @@
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import MemoryMomentCard from './MemoryMomentCard.vue';
 
+const REVEAL_INTERVAL_MS = 320;
+
 const props = defineProps({
   node: {
     type: Object,
@@ -44,23 +48,32 @@ const props = defineProps({
   }
 });
 
+const chapterLabel = computed(() => {
+  if (props.node.type === 'finale') return '最終章 · 給未來的我們';
+  if (props.node.type === 'credits') return '後記 · 未完待續';
+  return '日式櫻花結緣篇';
+});
+
 const lines = computed(() => {
   return (props.node.body || '').split('\n').filter(Boolean);
 });
 
 const nodeRoot = ref(null);
 const revealedCount = ref(0);
-let revealTimer;
+let revealTimer = null;
+
+const clearRevealTimer = () => {
+  if (revealTimer !== null) {
+    window.clearInterval(revealTimer);
+    revealTimer = null;
+  }
+};
 
 const keepNarrativeNodeInView = () => {
-  if (!props.keepFocusDuringPlayback) {
-    return;
-  }
+  if (!props.keepFocusDuringPlayback) return;
 
   const el = nodeRoot.value;
-  if (!el) {
-    return;
-  }
+  if (!el) return;
 
   const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   el.focus({ preventScroll: true });
@@ -74,184 +87,163 @@ const keepNarrativeNodeInView = () => {
 watch(
   () => props.node.id,
   async () => {
-    window.clearInterval(revealTimer);
-    revealedCount.value = 0;
+    clearRevealTimer();
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+
+    if (prefersReducedMotion) {
+      revealedCount.value = lines.value.length;
+      await nextTick();
+      keepNarrativeNodeInView();
+      return;
+    }
+
+    revealedCount.value = 1;
     await nextTick();
     keepNarrativeNodeInView();
 
-    if (!lines.value.length) {
-      return;
-    }
+    if (lines.value.length <= 1) return;
 
     revealTimer = window.setInterval(() => {
       revealedCount.value += 1;
       if (revealedCount.value >= lines.value.length) {
-        window.clearInterval(revealTimer);
+        clearRevealTimer();
       }
-    }, 360);
+    }, REVEAL_INTERVAL_MS);
   },
   { immediate: true }
 );
 
 onBeforeUnmount(() => {
-  window.clearInterval(revealTimer);
+  clearRevealTimer();
 });
 </script>
 
 <style scoped>
 .node {
   position: relative;
-  max-width: 960px;
+  max-width: 920px;
+  width: 100%;
   margin: 0 auto;
-  padding: clamp(1.4rem, 4vw, 2.4rem);
-  border-radius: 30px;
-  border: 1px solid rgba(186, 102, 102, 0.25);
-  background: linear-gradient(150deg, rgba(255, 251, 248, 0.8), rgba(255, 237, 241, 0.72));
-  box-shadow: 0 20px 45px rgba(137, 94, 86, 0.18);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-paper);
+  box-shadow:
+    var(--shadow-elevated),
+    inset 0 1px 0 var(--border-highlight);
+  backdrop-filter: blur(10px);
+}
+
+.node--finale,
+.node--credits {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 252, 248, 0.94),
+    rgba(254, 241, 245, 0.9)
+  );
+  border-color: var(--border-strong);
 }
 
 .node:focus {
   outline: none;
 }
 
-.node::before {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  border-radius: calc(30px - 10px);
-  border: 1px solid rgba(255, 255, 255, 0.52);
-  pointer-events: none;
-}
-
 .node__layout {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1.5rem;
 }
 
 .node__layout--with-media {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 340px);
-  gap: 1.8rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: clamp(1.6rem, 3.8vw, 2.6rem);
   align-items: start;
 }
 
 .node__main {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 1.25rem;
   width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
+  max-width: 60ch;
 }
 
 .node__header {
-  position: relative;
-  padding: 0.25rem 0.1rem 0.85rem;
-}
-
-.node__header::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: min(280px, 56%);
-  height: 1px;
-  background: linear-gradient(90deg, rgba(194, 92, 125, 0.5), rgba(194, 92, 125, 0));
-}
-
-.node__layout--with-media .node__main {
-  max-width: 100%;
-  margin: 0;
-}
-
-@media (max-width: 680px) {
-  .node__layout--with-media {
-    grid-template-columns: 1fr;
-  }
-
-  .node__body-wrap {
-    min-height: clamp(70px, 12vh, 98px);
-  }
+  display: grid;
+  gap: 0.48rem;
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .node__eyebrow {
-  color: #a95e6c;
-  font-size: 0.76rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  padding: 0.28rem 0.72rem;
-  border-radius: 999px;
-  background: rgba(252, 231, 239, 0.72);
-  border: 1px solid rgba(212, 124, 157, 0.3);
-}
-
-.node__eyebrow-dot {
-  width: 0.46rem;
-  height: 0.46rem;
-  border-radius: 50%;
-  background: linear-gradient(145deg, rgba(229, 99, 145, 0.9), rgba(247, 159, 115, 0.84));
-  box-shadow: 0 0 12px rgba(226, 109, 145, 0.45);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-rose);
 }
 
 .node__title {
-  margin-top: 0.45rem;
-  font-family: 'Noto Serif TC', serif;
-  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
-  line-height: 1.28;
-  letter-spacing: 0.015em;
-  color: #462f38;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: var(--ink-primary);
+}
+
+.node--finale .node__title,
+.node--credits .node__title {
+  color: var(--accent-rose-deep);
 }
 
 .node__subtitle {
-  margin-top: 0.55rem;
-  color: #7f5560;
-  line-height: 1.7;
-  max-width: 46ch;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
 }
 
 .node__body-wrap {
   display: grid;
-  gap: 0.68rem;
-  min-height: clamp(62px, 9vh, 86px);
+  gap: 1.05rem;
   align-content: start;
-  grid-auto-rows: max-content;
 }
 
 .node__body {
-  margin-top: 0;
-  line-height: 1.9;
-  width: 100%;
-  color: #4c3640;
-  padding: 0.68rem 0.82rem;
-  border-radius: 12px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 244, 248, 0.4));
-  border: 1px solid rgba(208, 129, 159, 0.2);
-  box-shadow: 0 8px 18px rgba(154, 87, 109, 0.08);
-  transform: translateY(0) scale(1);
-  transform-origin: left center;
+  font-size: clamp(0.97rem, 0.94rem + 0.16vw, 1.04rem);
+  line-height: 1.92;
+  color: var(--ink-primary);
+  text-wrap: pretty;
   opacity: 1;
-  transition: opacity 0.34s ease, transform 0.34s ease, filter 0.34s ease;
+  transform: translateY(0);
+  transition: opacity 0.42s ease, transform 0.42s ease;
 }
 
 .node__body--hidden {
   opacity: 0;
-  transform: translateY(8px) scale(0.99);
-  filter: blur(0.8px);
+  transform: translateY(8px);
   pointer-events: none;
+}
+
+@media (max-width: 780px) {
+  .node {
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.15rem;
+  }
+
+  .node__layout--with-media {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .node__body {
     transition: none;
   }
-
-  .node__body--hidden {
-    filter: none;
-  }
 }
-
 </style>

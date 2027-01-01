@@ -5,26 +5,33 @@
   pointer-events: none;
   z-index: var(--layer-app-bg);
   background:
-    radial-gradient(circle at 12% 30%, rgba(255, 209, 223, 0.28), transparent 28%),
-    radial-gradient(circle at 82% 16%, rgba(255, 225, 234, 0.24), transparent 26%),
-    radial-gradient(circle at 56% 84%, rgba(255, 201, 219, 0.2), transparent 24%);
+    radial-gradient(ellipse 45% 35% at 15% 28%, rgba(255, 209, 224, 0.24), transparent 70%),
+    radial-gradient(ellipse 40% 32% at 85% 20%, rgba(255, 226, 214, 0.22), transparent 68%),
+    radial-gradient(ellipse 48% 36% at 54% 86%, rgba(249, 206, 222, 0.18), transparent 70%);
 }
 
-.page::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: var(--layer-app-bg);
-  background-image: linear-gradient(120deg, transparent 0%, rgba(255, 245, 249, 0.14) 50%, transparent 100%);
-  animation: sakuraShimmer 8s linear infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .page::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: var(--layer-app-bg);
+    background-image: linear-gradient(
+      118deg,
+      transparent 10%,
+      rgba(255, 248, 250, 0.18) 50%,
+      transparent 90%
+    );
+    animation: sakuraShimmer 12s ease-in-out infinite alternate;
+  }
 }
 
 @keyframes sakuraShimmer {
-  0% {
-    transform: translateX(-15%);
+  from {
+    transform: translateX(-8%);
   }
-  100% {
-    transform: translateX(15%);
+  to {
+    transform: translateX(8%);
   }
 }
