@@ -1,113 +1,648 @@
 /* ==========================================================================
-   全域與基礎版面樣式 (Base & Global Layout)
+   設計系統與色彩代幣 (Design Tokens)
+   溫潤典雅的七夕信紙美學：暖象牙米、淡櫻粉霧、深玫紅與溫醇可可墨色
    ========================================================================== */
+
+:root {
+    --bg-cream: #fdf7f2;
+    --bg-blush: #f9e6e2;
+    --bg-peach: #fceee6;
+
+    --surface-paper: rgba(255, 252, 249, 0.84);
+    --surface-paper-strong: rgba(255, 252, 249, 0.94);
+    --surface-border: rgba(190, 18, 60, 0.14);
+    --surface-border-hover: rgba(190, 18, 60, 0.32);
+
+    --ink-primary: #3b2626;
+    --ink-secondary: #6e5252;
+    --ink-muted: #987b7b;
+
+    --accent-rose: #be123c;
+    --accent-rose-bright: #e11d48;
+    --accent-rose-soft: rgba(225, 29, 72, 0.08);
+    --accent-gold: #b47b44;
+
+    --shadow-soft: 0 18px 44px -18px rgba(107, 45, 58, 0.18),
+                   0 4px 14px -4px rgba(107, 45, 58, 0.08);
+    --shadow-pill: 0 6px 18px -6px rgba(107, 45, 58, 0.16);
+
+    --radius-card: 1.25rem;
+    --radius-pill: 999px;
+
+    --font-serif: 'Noto Serif TC', 'DFKai-SB', 'BiauKai', Georgia, serif;
+    --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    --font-script: 'Cormorant Garamond', Georgia, serif;
+
+    --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   基礎重設與全域排版 (Base Reset & Global Typography)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
 
 body {
-    width: 105vw;
-    height: 95vh;
-    font-size: 14px;
-    font-family: 'Microsoft Yahei', 'PingFang TC', sans-serif;
-    color: #231F20;
-    overflow: auto;
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    color: var(--ink-primary);
+    background-color: var(--bg-cream);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
-a {
-    color: #000;
-    font-size: 14px;
+/* 溫潤暖色漸層 + 細緻手抄紙微紋理背景 */
+.ambient-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 18% 20%, rgba(254, 205, 211, 0.45), transparent 46%),
+        radial-gradient(circle at 82% 28%, rgba(253, 186, 172, 0.35), transparent 50%),
+        radial-gradient(circle at 52% 88%, rgba(252, 231, 243, 0.48), transparent 52%),
+        linear-gradient(155deg, var(--bg-cream) 0%, var(--bg-peach) 55%, var(--bg-blush) 100%);
 }
 
-/* 核心內容包裝容器 */
-#wrap {
+.ambient-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   右上角懸浮工具列 (Floating Toolbar)
+   ========================================================================== */
+
+.top-toolbar {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    min-block-size: 2.35rem;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-pill);
+    background: var(--surface-paper);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: var(--shadow-pill);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-gentle);
+}
+
+.tool-btn:hover {
+    background: var(--surface-paper-strong);
+    border-color: var(--surface-border-hover);
+    transform: translateY(-1px);
+}
+
+.tool-btn:active {
+    transform: translateY(0);
+}
+
+.tool-btn:focus-visible,
+.egg-btn:focus-visible,
+.toast-close:focus-visible,
+.seed-trigger:focus-visible {
+    outline: 2px solid var(--accent-rose-bright);
+    outline-offset: 3px;
+}
+
+.tool-btn[hidden] {
+    display: none;
+}
+
+.tool-btn.is-playing .tool-icon {
+    display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tool-btn.is-playing .tool-icon {
+        animation: gentle-pulse 1.8s ease-in-out infinite;
+    }
+}
+
+/* ==========================================================================
+   主舞台與畫布排版 (Main Stage & Responsive Canvas)
+   ========================================================================== */
+
+.stage-shell {
+    width: 100%;
+    min-height: 100dvh;
+    padding: clamp(0.75rem, 2.2vw, 1.75rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stage {
     position: relative;
-    width: 1100px;
-    height: 680px;
+    width: min(1140px, 100%);
+    aspect-ratio: 1100 / 680;
+    border-radius: 1.5rem;
+    background: rgba(255, 253, 250, 0.56);
+    border: 1px solid rgba(190, 18, 60, 0.1);
+    box-shadow:
+        0 26px 64px -26px rgba(107, 45, 58, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow: hidden;
 }
 
-/* ==========================================================================
-   情書卡片文字區塊 (Love Letter Card Typography)
-   ========================================================================== */
-
-#text {
-    position: absolute;
-    left: 60px;
-    top: 80px;
-    width: 400px;
-    height: 425px;
+.canvas-layer {
+    position: relative;
+    width: 100%;
+    height: 100%;
 }
-
-#code {
-    display: none;
-    font-size: 16px;
-    font-family: 'DFKai-SB', 'BiauKai', serif;
-}
-
-.say {
-    line-height: 22px;
-}
-
-.space {
-    margin-right: 150px;
-}
-
-.text-color-1 {
-    color: #DC143C;
-}
-
-/* ==========================================================================
-   交往紀念日計時時鐘 (Anniversary Clock)
-   ========================================================================== */
-
-#clock-box {
-    position: absolute;
-    left: 60px;
-    top: 550px;
-    font-size: 28px;
-    display: none;
-}
-
-#clock-box a {
-    font-size: 28px;
-    text-decoration: none;
-}
-
-#clock {
-    margin-left: 30px;
-}
-
-#clock .digit {
-    font-size: 64px;
-}
-
-#clock .more {
-    position: absolute;
-    right: 10px;
-    bottom: 75px;
-    font-size: 32px;
-}
-
-#clock .title {
-    position: absolute;
-    right: 0;
-    bottom: -75px;
-    font-size: 48px;
-    font-family: 'Segoe Print', cursive, sans-serif;
-}
-
-/* ==========================================================================
-   Canvas 動畫畫布與狀態 (Canvas & Interactive States)
-   ========================================================================== */
 
 #canvas {
-    width: 1100px;
-    height: 680px;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: manipulation;
 }
 
-.hand {
+#canvas.is-interactive {
     cursor: pointer;
 }
 
-#error {
+/* 待機階段愛心種子上的無障礙觸發區域 */
+.seed-trigger {
+    position: absolute;
+    left: 48.2%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.seed-trigger[hidden] {
     display: none;
-    text-align: center;
-    margin-top: 60px;
+}
+
+/* ==========================================================================
+   左側情書與時鐘疊層 (Letter & Clock Overlay)
+   ========================================================================== */
+
+.content-overlay {
+    position: absolute;
+    inset: clamp(1.1rem, 2.8vw, 2.2rem) auto clamp(1.1rem, 2.6vw, 2rem) clamp(1.1rem, 3.2vw, 2.6rem);
+    width: min(465px, 44.5%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+    z-index: 10;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s var(--ease-gentle), transform 0.7s var(--ease-gentle), display 0.7s;
+    transition-behavior: allow-discrete;
+}
+
+.content-overlay[hidden] {
+    display: none;
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+@starting-style {
+    .content-overlay:not([hidden]) {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+/* ==========================================================================
+   情書信紙卡片 (Love Letter Stationery Card)
+   ========================================================================== */
+
+.letter-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.15rem, 2vw, 1.55rem) clamp(1.2rem, 2.2vw, 1.7rem);
+    background: var(--surface-paper);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.letter-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px dashed rgba(190, 18, 60, 0.18);
+}
+
+.letter-salutation {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.15rem, 1.5vw, 1.38rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-primary);
+    text-wrap: balance;
+}
+
+.letter-badge {
+    flex-shrink: 0;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-rose-soft);
+    color: var(--accent-rose);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.letter-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding-right: 0.35rem;
+    font-family: var(--font-serif);
+    font-size: clamp(0.95rem, 1.15vw, 1.04rem);
+    line-height: 1.88;
+    color: var(--ink-primary);
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(190, 18, 60, 0.22) transparent;
+}
+
+.letter-body:focus-visible {
+    outline: 2px solid var(--accent-rose-bright);
+    outline-offset: 4px;
+    border-radius: 0.5rem;
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background-color: var(--accent-rose-bright);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .typewriter-cursor {
+        animation: cursor-blink 0.85s steps(2, start) infinite;
+    }
+}
+
+.letter-signature {
+    margin-top: 0.85rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed rgba(190, 18, 60, 0.16);
+    text-align: right;
+    font-family: var(--font-serif);
+}
+
+.signature-line {
+    margin: 0.15rem 0;
+    font-size: clamp(0.88rem, 1vw, 0.96rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+}
+
+.signature-date {
+    font-size: clamp(0.82rem, 0.95vw, 0.9rem);
+    color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   認識紀念日時鐘與彩蛋列 (Anniversary Clock & Easter Egg Bar)
+   ========================================================================== */
+
+.clock-card {
+    flex-shrink: 0;
+    padding: 0.95rem 1.25rem 1rem;
+    background: var(--surface-paper);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.clock-heading {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-serif);
+    font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-primary);
+}
+
+.accent-text {
+    color: var(--accent-rose);
+}
+
+.clock-readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.65rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-secondary);
+    font-size: 0.88rem;
+}
+
+.clock-unit {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.18rem;
+}
+
+.clock-digit {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--accent-rose);
+    letter-spacing: -0.01em;
+}
+
+.easter-egg-bar {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(190, 18, 60, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.egg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-gentle);
+}
+
+.egg-btn:hover {
+    transform: translateY(-1px);
+}
+
+.egg-btn:active {
+    transform: translateY(0);
+}
+
+.egg-btn-primary {
+    padding: 0.38rem 0.85rem;
+    border: 1px solid rgba(190, 18, 60, 0.22);
+    background: var(--accent-rose-soft);
+    color: var(--accent-rose);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.egg-btn-primary:hover {
+    background: rgba(225, 29, 72, 0.14);
+    border-color: rgba(190, 18, 60, 0.38);
+}
+
+.egg-btn-script {
+    padding: 0.2rem 0.45rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-family: var(--font-script);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.55vw, 1.32rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.egg-btn-script:hover {
+    color: var(--accent-rose);
+    background: rgba(225, 29, 72, 0.05);
+}
+
+/* ==========================================================================
+   非侵入式溫馨提示 Toast (Popover Top-Layer Toast)
+   ========================================================================== */
+
+.toast-card {
+    position: fixed;
+    inset: auto 1.25rem 1.25rem auto;
+    margin: 0;
+    max-width: min(360px, calc(100dvw - 2.5rem));
+    padding: 0.75rem 0.9rem 0.75rem 1.1rem;
+    border: 1px solid var(--surface-border-hover);
+    border-radius: 1rem;
+    background: var(--surface-paper-strong);
+    color: var(--ink-primary);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s var(--ease-gentle), display 0.25s, overlay 0.25s;
+    transition-behavior: allow-discrete;
+}
+
+.toast-card:is(:popover-open, .is-visible) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@starting-style {
+    .toast-card:is(:popover-open, .is-visible) {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+.toast-message {
+    flex: 1 1 auto;
+}
+
+.toast-close {
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.toast-close:hover {
+    background: var(--accent-rose-soft);
+    color: var(--accent-rose);
+}
+
+/* ==========================================================================
+   微動畫關鍵影格 (Keyframes)
+   ========================================================================== */
+
+@keyframes gentle-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.16);
+    }
+}
+
+@keyframes cursor-blink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   減少動態效果偏好 (Reduced Motion Accessibility)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .content-overlay,
+    .toast-card,
+    .tool-btn,
+    .egg-btn {
+        transition-duration: 0.01ms;
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   響應式版面適配 (Responsive Breakpoints: Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+    .stage-shell {
+        align-items: flex-start;
+        padding-top: 4.25rem;
+        padding-bottom: 2rem;
+    }
+
+    .stage {
+        aspect-ratio: auto;
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+
+    .canvas-layer {
+        width: 100%;
+        aspect-ratio: 1100 / 680;
+        border-radius: var(--radius-card);
+        background: rgba(255, 253, 250, 0.65);
+        border: 1px solid rgba(190, 18, 60, 0.1);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+    }
+
+    .content-overlay {
+        position: static;
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .letter-body {
+        max-height: 22rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-toolbar {
+        top: 0.65rem;
+        right: 0.65rem;
+    }
+
+    .tool-btn {
+        padding: 0.4rem 0.72rem;
+        font-size: 0.8rem;
+    }
+
+    .easter-egg-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .egg-btn {
+        justify-content: center;
+    }
 }

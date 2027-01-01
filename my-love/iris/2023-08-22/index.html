@@ -4,254 +4,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="pragma" content="no-cache">
-    <meta http-equiv="expires" content="0">
-    <base href=".">
+    <meta name="description" content="存摺子給鮭魚子的 2023 七夕情人節愛心樹互動情書卡片與認識紀念日時鐘">
     <link rel="icon" href="./love-icon.png">
-    <title>存摺子 ❤️ 鮭魚子</title>
+    <title>存摺子 ❤️ 鮭魚子 — 七夕情人節快樂</title>
 
-    <!-- Stylesheets -->
-    <link type="text/css" rel="stylesheet" href="./bootstrap.min.css">
-    <link type="text/css" rel="stylesheet" href="./default.css">
+    <!-- Google Fonts: 溫潤典雅的繁體襯線與英文字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Vendor Libraries -->
-    <script type="text/javascript" src="./lodash.min.js"></script>
-    <script type="text/javascript" src="./bootstrap.min.js"></script>
-    <script type="text/javascript" src="./jquery.min.js"></script>
-    <script type="text/javascript" src="./jscex.min.js"></script>
-    <script type="text/javascript" src="./jscex-parser.js"></script>
-    <script type="text/javascript" src="./jscex-jit.js"></script>
-    <script type="text/javascript" src="./jscex-builderbase.min.js"></script>
-    <script type="text/javascript" src="./jscex-async.min.js"></script>
-    <script type="text/javascript" src="./jscex-async-powerpack.min.js"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./default.css">
 
-    <!-- Application Scripts -->
-    <script type="text/javascript" src="./contents.js" charset="utf-8"></script>
-    <script type="text/javascript" src="./functions.js" charset="utf-8"></script>
-    <script type="text/javascript" src="./love-tree.js" charset="utf-8"></script>
+    <!-- Application Scripts (零第三方框架依賴，純淨現代 Vanilla JS) -->
+    <script src="./contents.js" defer></script>
+    <script src="./love-tree.js" defer></script>
+    <script src="./functions.js" defer></script>
 </head>
 
-<body class="d-flex align-items-center justify-content-center">
+<body>
+    <!-- 柔和紙張微紋理與暖色氛圍背景層 -->
+    <div class="ambient-backdrop" aria-hidden="true"></div>
 
-    <!-- 舊版瀏覽器相容性提示 -->
-    <div id="error">
-        親愛的鮭魚子 : 請下載Microsoft Edge瀏覽器(<a href="https://www.microsoft.com/zh-tw/edge/download">Microsoft Edge</a>)，才能看存摺子給妳的驚喜唷! ❤️❤️❤️
-    </div>
+    <!-- 右上角精巧工具列（音樂控制、飄落花瓣暫停、重播動畫） -->
+    <header class="top-toolbar" aria-label="頁面互動控制">
+        <button id="music-toggle" type="button" class="tool-btn" aria-label="播放背景音樂">
+            <span class="tool-icon" aria-hidden="true">🎵</span>
+            <span class="tool-label">播放音樂</span>
+        </button>
+        <button id="motion-toggle" type="button" class="tool-btn" hidden aria-label="暫停花瓣飄落">
+            <span class="tool-icon" aria-hidden="true">🌸</span>
+            <span class="tool-label">暫停飄落</span>
+        </button>
+        <button id="replay-btn" type="button" class="tool-btn" hidden aria-label="重新觀賞愛心樹動畫">
+            <span class="tool-icon" aria-hidden="true">↺</span>
+            <span class="tool-label">重播</span>
+        </button>
+    </header>
 
-    <!-- 主體內容容器 -->
-    <div id="wrap">
-        <div id="text">
-            <div id="code">
-                <span class="say">親愛的鮭魚子：</span>
-                <br>
-                <span class="say"></span>
-                <br>
-                <span id="content" class="say"></span>
-                <br>
-                <span class="say"></span>
-                <br>
-                <span class="say">
-                    <span class="space"></span> 🧡&nbsp; 七 夕 情 人 節 快 樂 &nbsp;🧡
-                </span>
-                <br>
-                <span class="say">
-                    <span class="space"></span> 💗&nbsp; 最 愛 妳 的 存 摺 子 &nbsp;💗
-                </span>
-                <br>
-                <span class="say">
-                    <span class="space"></span> ❤️&nbsp;&nbsp;&nbsp;2023 年 8 月 22 日&nbsp;&nbsp;&nbsp;❤️
-                </span>
+    <!-- 主舞台容器 -->
+    <main class="stage-shell">
+        <div id="stage" class="stage" data-phase="idle">
+            <!-- Canvas 愛心樹動畫畫布 -->
+            <div class="canvas-layer">
+                <canvas id="canvas" role="img" aria-label="七夕愛心樹動畫：由一顆愛心種子長出枝椏與 999 片愛心花瓣"></canvas>
+
+                <!-- 鍵盤與無障礙可存取的愛心種子觸發按鈕（待機階段顯示） -->
+                <button
+                    id="seed-trigger"
+                    type="button"
+                    class="seed-trigger"
+                    aria-label="觸碰存摺子的愛心，開啟七夕情書驚喜"
+                ></button>
+            </div>
+
+            <!-- 左側內容區：情書信紙卡片 + 認識紀念日時鐘 -->
+            <div id="content-overlay" class="content-overlay" hidden>
+                <!-- 情書信紙卡片 -->
+                <article id="letter-card" class="letter-card" aria-label="給鮭魚子的七夕情書">
+                    <div class="letter-header">
+                        <h1 class="letter-salutation">親愛的鮭魚子：</h1>
+                        <span id="letter-badge" class="letter-badge">七夕主信</span>
+                    </div>
+
+                    <div id="letter-body" class="letter-body" tabindex="0" aria-live="polite"></div>
+
+                    <footer class="letter-signature">
+                        <p class="signature-line">🧡&nbsp; 七夕情人節快樂 &nbsp;🧡</p>
+                        <p class="signature-line">💗&nbsp; 最愛妳的存摺子 &nbsp;💗</p>
+                        <p class="signature-line signature-date">❤️&nbsp; 2023 年 8 月 22 日 &nbsp;❤️</p>
+                    </footer>
+                </article>
+
+                <!-- 認識紀念日時鐘與情書彩蛋互動列 -->
+                <section id="clock-box" class="clock-card" aria-label="認識紀念日時鐘與彩蛋情書">
+                    <p class="clock-heading">
+                        鮭魚子 <span aria-hidden="true">💑🏻</span> 存摺子
+                        <span class="accent-text">已經認識了</span>
+                    </p>
+
+                    <div id="clock" class="clock-readout" role="timer" aria-live="off"></div>
+
+                    <!-- 保留原始彩蛋互動方式並優化點擊體驗 -->
+                    <div class="easter-egg-bar">
+                        <button
+                            id="next-letter-typewriter"
+                            type="button"
+                            class="egg-btn egg-btn-primary"
+                            title="用打字機特效展開下一封隱藏情書"
+                        >
+                            <span aria-hidden="true">👫🏻💬</span>
+                            <span>開啟一封情書</span>
+                        </button>
+
+                        <button
+                            id="next-letter-instant"
+                            type="button"
+                            class="egg-btn egg-btn-script"
+                            title="立即顯示下一封隱藏情書"
+                        >
+                            I'm Always With You 💌
+                        </button>
+                    </div>
+                </section>
             </div>
         </div>
+    </main>
 
-        <div id="clock-box">
-            鮭魚子<span> 💑🏻 </span>存摺子 <span class="text-color-1">已經認識了</span>
-            <div id="clock"></div>
+    <!-- 非侵入式提示訊息（取代原生 alert） -->
+    <div id="toast-region" class="toast-region" role="region" aria-label="溫馨提示">
+        <div id="app-toast" class="toast-card" popover="manual" role="status">
+            <span id="toast-message" class="toast-message"></span>
+            <button
+                id="toast-close"
+                type="button"
+                class="toast-close"
+                popovertarget="app-toast"
+                popovertargetaction="hide"
+                aria-label="關閉提示"
+            >✕</button>
         </div>
-
-        <canvas id="canvas"></canvas>
     </div>
 
-    <!-- 背景音樂 -->
-    <footer style="line-height:20px">
-        <audio src="./music.mp3" autoplay loop type="audio/mpeg"></audio>
-    </footer>
+    <!-- 螢幕閱讀器即時播報降級容器 -->
+    <p class="visually-hidden">頁面狀態通知</p>
+    <div id="sr-live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- 動畫與流程控制腳本 -->
-    <script>
-        $(document).ready(function () {
-            var $canvas = $('#canvas');
-            var canvasEl = $canvas[0];
-
-            // 檢查瀏覽器是否支援 Canvas 2D
-            if (!canvasEl.getContext) {
-                $("#error").show();
-                return false;
-            }
-
-            var width = $canvas.width();
-            var height = $canvas.height();
-            $canvas.attr("width", width);
-            $canvas.attr("height", height);
-
-            // 愛心樹結構與生長參數配置
-            var treeOptions = {
-                seed: {
-                    x: width / 2 - 20,
-                    color: "rgb(190, 26, 37)",
-                    scale: 2
-                },
-                branch: [
-                    [535, 680, 570, 250, 500, 200, 30, 100, [
-                        [540, 500, 455, 417, 340, 400, 13, 100, [
-                            [450, 435, 434, 430, 394, 395, 2, 40]
-                        ]],
-                        [550, 445, 600, 356, 680, 345, 12, 100, [
-                            [578, 400, 648, 409, 661, 426, 3, 80]
-                        ]],
-                        [539, 281, 537, 248, 534, 217, 2, 40],
-                        [546, 397, 413, 247, 328, 244, 9, 80, [
-                            [427, 286, 383, 253, 371, 205, 2, 40],
-                            [498, 345, 435, 315, 395, 330, 4, 60]
-                        ]],
-                        [546, 357, 608, 252, 678, 221, 6, 100, [
-                            [590, 293, 646, 277, 648, 271, 2, 80]
-                        ]]
-                    ]]
-                ],
-                bloom: {
-                    num: 999,
-                    width: 1080,
-                    height: 650
-                },
-                footer: {
-                    width: 1200,
-                    height: 5,
-                    speed: 10
-                }
-            };
-
-            var tree = new Tree(canvasEl, width, height, treeOptions);
-            var seed = tree.seed;
-            var foot = tree.footer;
-            var isHoldingSeed = true;
-
-            // 綁定種子點擊與滑鼠懸停效果
-            $canvas.click(function (e) {
-                var offset = $canvas.offset();
-                var x = e.pageX - offset.left;
-                var y = e.pageY - offset.top;
-                if (seed.hover(x, y)) {
-                    isHoldingSeed = false;
-                    $canvas.unbind("click");
-                    $canvas.unbind("mousemove");
-                    $canvas.removeClass('hand');
-                }
-            }).mousemove(function (e) {
-                var offset = $canvas.offset();
-                var x = e.pageX - offset.left;
-                var y = e.pageY - offset.top;
-                $canvas.toggleClass('hand', seed.hover(x, y));
-            });
-
-            // 階段一：愛心種子生長與掉落動畫
-            var seedAnimate = eval(Jscex.compile("async", function () {
-                seed.draw();
-                while (isHoldingSeed) {
-                    $await(Jscex.Async.sleep(10));
-                }
-                while (seed.canScale()) {
-                    seed.scale(0.95);
-                    $await(Jscex.Async.sleep(10));
-                }
-                while (seed.canMove()) {
-                    seed.move(0, 2);
-                    foot.draw();
-                    $await(Jscex.Async.sleep(10));
-                }
-            }));
-
-            // 階段二：樹幹生長動畫
-            var growAnimate = eval(Jscex.compile("async", function () {
-                do {
-                    tree.grow();
-                    $await(Jscex.Async.sleep(10));
-                } while (tree.canGrow());
-            }));
-
-            // 階段三：999 片愛心樹葉花朵綻放
-            var flowAnimate = eval(Jscex.compile("async", function () {
-                do {
-                    tree.flower(2);
-                    $await(Jscex.Async.sleep(10));
-                } while (tree.canFlower());
-            }));
-
-            // 階段四：整棵愛心樹平移動畫
-            var moveAnimate = eval(Jscex.compile("async", function () {
-                tree.snapshot("p1", 240, 0, 610, 680);
-
-                while (tree.move("p1", 500, 0)) {
-                    foot.draw();
-                    $await(Jscex.Async.sleep(10));
-                }
-
-                foot.draw();
-                tree.snapshot("p2", 500, 0, 610, 680);
-
-                $canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
-                $await(Jscex.Async.sleep(300));
-                $canvas.css("background", "none");
-            }));
-
-            // 階段五：花瓣飄落跳動動畫
-            var jumpAnimate = eval(Jscex.compile("async", function () {
-                while (true) {
-                    tree.ctx.clearRect(0, 0, width, height);
-                    tree.jump();
-                    foot.draw();
-                    $await(Jscex.Async.sleep(25));
-                }
-            }));
-
-            // 階段六：情書文字打字機與紀念日時鐘啟動
-            var textAnimate = eval(Jscex.compile("async", function () {
-                var together = new Date("02/15/2023");
-
-                var message = "在這個特別的日子，我為妳準備了一份特別的「卡片💌」和「禮物🎁」，希望妳會喜歡😘。"
-                    + "卡片記錄了我們認識至今的所有回憶，"
-                    + "妳聽👂這是我們第一次約會看電影「鈴芽之旅的主題音樂🎵」，再看看妳剛剛打開的「愛心禮物盒❤️」，它代表打開我們彼此的「心門❤️」，"
-                    + "同時也是代表著動畫一開始出現的「愛心種子❤️」，種下它，讓它在我們心中發芽茁壯，相信我們的愛情能夠像「愛心樹❤️」一樣堅韌穩固而強大。"
-                    + "禮物盒內的三顆愛心，對應在愛心樹上的「愛心樹葉❤️」，三顆愛心代表「我愛妳❤️」，三顆愛心裡面分別放了三顆金莎，代表「很重要，所以說三次我愛妳❤️」，"
-                    + "而動畫的愛心樹葉總共有999片，代表「我對妳的愛是天長地久」。"
-                    + "最後我撿起落下的愛心樹葉，將它們變成一枚「愛心四葉草戒指💍」送給妳。<br/>"
-                    + "P.S.我藏了一個「小彩蛋👫🏻」等著妳來發現😉。";
-
-                $("#content").html(message);
-                $("#code").show().typewriter();
-                $("#clock-box").fadeIn(500);
-
-                while (true) {
-                    timeElapse(together);
-                    $await(Jscex.Async.sleep(1000));
-                }
-            }));
-
-            // 主非同步動畫調度器
-            var runAsync = eval(Jscex.compile("async", function () {
-                $await(seedAnimate());
-                $await(growAnimate());
-                $await(flowAnimate());
-                $await(moveAnimate());
-
-                textAnimate().start();
-                $await(jumpAnimate());
-            }));
-
-            runAsync().start();
-        });
-    </script>
+    <!-- 背景音樂（點擊愛心種子後自動播放，符合現代瀏覽器音訊政策） -->
+    <audio id="bg-music" src="./music.mp3" loop preload="metadata"></audio>
 </body>
 
 </html>
