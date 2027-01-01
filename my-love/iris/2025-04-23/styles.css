@@ -1,0 +1,784 @@
+/* ==========================================================================
+   存摺子 ♥ 鮭魚子 — 戀愛紀念相簿
+   Design System: Botanical Keepsake / Editorial Photo Journal
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --bg-parchment: #f7f4eb;
+  --bg-sage-wash: #e8f1e9;
+  --surface-paper: #fffdf8;
+  --surface-card: #ffffff;
+  --surface-tinted: #f2f7f2;
+
+  --ink-primary: #243728;
+  --ink-secondary: #4a644f;
+  --ink-muted: #708574;
+
+  --accent-sage: #5c7f62;
+  --accent-earth: #9a6b4c;
+  --accent-rose: #c96b7c;
+
+  --border-hairline: rgba(36, 55, 40, 0.12);
+  --border-strong: rgba(36, 55, 40, 0.22);
+
+  /* Shadows */
+  --shadow-card: 0 6px 24px -8px rgba(36, 55, 40, 0.12), 0 1px 3px rgba(36, 55, 40, 0.06);
+  --shadow-card-hover: 0 16px 36px -12px rgba(36, 55, 40, 0.2), 0 4px 10px rgba(36, 55, 40, 0.08);
+  --shadow-letter: 0 14px 40px -16px rgba(36, 55, 40, 0.14), 0 1px 3px rgba(36, 55, 40, 0.06);
+
+  /* Typography */
+  --font-serif: 'Noto Serif TC', 'Songti TC', Georgia, serif;
+  --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+  --container-max: 1140px;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  background-color: var(--bg-parchment);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(203, 226, 206, 0.55), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(235, 223, 204, 0.65), transparent 45%),
+    linear-gradient(180deg, var(--bg-sage-wash) 0%, var(--bg-parchment) 38%, #f4f1e6 100%);
+  overflow-x: hidden;
+}
+
+/* Subtle paper grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+/* Background Floating Hearts Canvas */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2.5px solid var(--accent-sage);
+  outline-offset: 3px;
+}
+
+/* Motion Toggle Control (WCAG 2.2.2) */
+.motion-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 248, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(36, 55, 40, 0.08);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.motion-toggle:hover {
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.motion-toggle svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Page Layering */
+.hero,
+.main-content,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Hero Header
+   ========================================================================== */
+.hero {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 2.5rem;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--accent-earth);
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 5vw, 3.35rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.hero-heart {
+  display: inline-block;
+  margin: 0 0.25em;
+  color: var(--accent-rose);
+  font-style: normal;
+  vertical-align: 0.04em;
+}
+
+.hero-subtitle {
+  margin: 0 auto 2rem;
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+}
+
+.hero-highlight {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--accent-earth);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* Anniversary Counter */
+.anniversary-counter {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 2rem;
+  background: rgba(255, 253, 248, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.counter-days {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  color: var(--ink-primary);
+}
+
+.counter-days strong {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--accent-earth);
+  margin: 0 0.15em;
+}
+
+.counter-milestone {
+  margin: 0;
+  font-size: 0.925rem;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Love Letter Section
+   ========================================================================== */
+.main-content {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.letter-section {
+  max-width: 740px;
+  margin: 1rem auto 4.5rem;
+}
+
+.letter-card {
+  position: relative;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3.75rem);
+  background: var(--surface-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-letter);
+}
+
+/* Subtle inner stationery frame */
+.letter-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(154, 107, 76, 0.16);
+  border-radius: calc(var(--radius-lg) - 6px);
+  pointer-events: none;
+}
+
+.letter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.letter-salutation {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: 0.06em;
+}
+
+.letter-date-badge {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-earth);
+}
+
+.letter-body {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--ink-primary);
+}
+
+.letter-body p {
+  margin: 0 0 1.4rem;
+  text-align: justify;
+}
+
+.letter-body p:last-of-type {
+  margin-bottom: 0;
+}
+
+.letter-closing {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+  text-align: right;
+  font-family: var(--font-serif);
+}
+
+.letter-vow {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent-earth);
+  text-align: left;
+  letter-spacing: 0.05em;
+}
+
+.letter-signature {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   Gallery Section
+   ========================================================================== */
+.gallery-section {
+  margin-top: 1rem;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 2.75rem;
+}
+
+.section-heading-eyebrow {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-earth);
+}
+
+.section-heading h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+}
+
+.section-heading p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 2rem;
+}
+
+/* Memory Card */
+.memory-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+}
+
+.memory-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .memory-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.memory-photo-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--surface-tinted);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.memory-photo-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: brightness(0.98) contrast(1.03) saturate(1.05);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .memory-card:hover .memory-photo-trigger img {
+    transform: scale(1.04);
+    filter: brightness(1) contrast(1.04) saturate(1.08);
+  }
+}
+
+.memory-zoom-hint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(36, 55, 40, 0.72);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+.memory-card:hover .memory-zoom-hint,
+.memory-photo-trigger:focus-visible .memory-zoom-hint {
+  opacity: 1;
+}
+
+.memory-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+
+.memory-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.memory-index {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent-earth);
+  letter-spacing: 0.06em;
+}
+
+.memory-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: 0.04em;
+}
+
+.memory-caption {
+  margin: 0 0 1.15rem;
+  flex: 1;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.memory-album-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-sage);
+  text-decoration: none;
+  padding-bottom: 0.1rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.memory-album-link:hover {
+  color: var(--ink-primary);
+  border-bottom-color: var(--ink-primary);
+}
+
+.memory-album-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ==========================================================================
+   Native Lightbox Dialog (Modern Web Guidance)
+   ========================================================================== */
+.lightbox-dialog {
+  width: min(92vw, 960px);
+  max-width: 960px;
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  background: #1a241c;
+  color: #f4f3ee;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+
+  /* Closed/exit state & discrete top-layer transitions */
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox-dialog {
+    transform: scale(0.96);
+  }
+}
+
+.lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.lightbox-dialog::backdrop {
+  background-color: rgba(15, 23, 17, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+.lightbox-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1);
+
+    @starting-style {
+      transform: scale(0.96);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(15, 23, 17, 0.78);
+    backdrop-filter: blur(6px);
+
+    @starting-style {
+      background-color: rgba(15, 23, 17, 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-dialog,
+  .lightbox-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+.lightbox-layout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: 92vh;
+}
+
+.lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lightbox-counter {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  color: rgba(244, 243, 238, 0.78);
+}
+
+.lightbox-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f3ee;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 1rem 3.75rem;
+  background: #121913;
+  overflow: hidden;
+}
+
+.lightbox-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(26, 36, 28, 0.75);
+  color: #f4f3ee;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-nav:hover {
+  background: rgba(92, 127, 98, 0.85);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.lightbox-nav--prev {
+  left: 0.85rem;
+}
+
+.lightbox-nav--next {
+  right: 0.85rem;
+}
+
+.lightbox-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.15rem 1.5rem 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lightbox-text {
+  flex: 1 1 360px;
+}
+
+.lightbox-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fffdf8;
+}
+
+.lightbox-caption {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(244, 243, 238, 0.82);
+}
+
+.lightbox-album-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-pill);
+  color: #fffdf8;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-album-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   Site Footer
+   ========================================================================== */
+.site-footer {
+  padding: 2rem 1.5rem 3.5rem;
+  text-align: center;
+  color: var(--ink-muted);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+.site-footer::before {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 0 auto 1.5rem;
+  background: var(--border-strong);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 640px) {
+  .hero {
+    padding: 4.75rem 1.25rem 2rem;
+  }
+
+  .motion-toggle {
+    top: 0.85rem;
+    right: 0.85rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .letter-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .gallery-grid {
+    gap: 1.5rem;
+  }
+
+  .lightbox-stage {
+    padding: 0.75rem 0.75rem;
+  }
+
+  .lightbox-nav {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .lightbox-footer {
+    padding: 1rem 1.15rem 1.2rem;
+  }
+}

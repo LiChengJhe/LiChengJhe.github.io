@@ -4,510 +4,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>存摺子 ❤️ 鮭魚子 | 戀愛紀念相簿</title>
+  <meta name="description" content="存摺子與鮭魚子的兩週年戀愛紀念相簿，收藏我們攜手走過的十七個珍貴片刻。">
+  <title>存摺子 ♥ 鮭魚子｜戀愛紀念相簿</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='54'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Noto+Sans+TC:wght@400;700&family=Sawarabi+Mincho&family=Noto+Serif+JP&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap"
     rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Microsoft JhengHei', serif;
-      background: linear-gradient(135deg, #e3f6e8 0%, #f7f3e3 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
-      /* 加入淡淡的紙張紋理 */
-      background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-      background-blend-mode: lighten;
-    }
-
-    /* 讓愛心動畫覆蓋整個畫面 */
-    .love-anim {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.7;
-    }
-
-    /* 主要內容都要在愛心動畫之上 */
-    .header,
-    .gallery,
-    .quotes,
-    .footer {
-      position: relative;
-      z-index: 1;
-    }
-
-    .header {
-      text-align: center;
-      padding: 2.5rem 1rem 1.5rem 1rem;
-      position: relative;
-    }
-
-    .header h1 {
-      font-family: 'Microsoft JhengHei', serif;
-      font-size: 3.2rem;
-      color: #3e5c3a;
-      margin-bottom: 0.5rem;
-      letter-spacing: 2px;
-      text-shadow: 2px 2px 8px #e6e6d6;
-      filter: drop-shadow(0 2px 0 #b7cbb0);
-    }
-
-    .header h2 {
-      font-size: 1.5rem;
-      color: #6a8c5a;
-      margin-top: 0;
-      margin-bottom: 1.2rem;
-      font-family: 'Microsoft JhengHei', serif;
-      letter-spacing: 1px;
-    }
-
-    .countdown {
-      font-size: 1.2rem;
-      color: #3e5c3a;
-      margin-bottom: 1.5rem;
-      background: #f7f3e3cc;
-      display: inline-block;
-      padding: 0.5rem 1.5rem;
-      border-radius: 2rem;
-      box-shadow: 0 2px 8px #b7cbb0, 0 1px 2px #00000011;
-      font-family: 'Microsoft JhengHei', serif;
-    }
-
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.5rem;
-      margin: 2rem 0;
-    }
-
-    .photo-card {
-      background: #f7f3e3;
-      border-radius: 1.5rem 2.2rem 1.5rem 2.2rem/2.2rem 1.5rem 2.2rem 1.5rem;
-      box-shadow: 0 4px 16px #b7cbb0aa, 0 1.5px 4px #00000022;
-      overflow: hidden;
-      width: 260px;
-      transition: box-shadow 0.2s, transform 0.2s;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      border: 2.5px dashed #a3b18a;
-      outline: 3px solid #e3f6e8;
-      outline-offset: -8px;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px) scale(1.04) rotate(-1.5deg);
-      box-shadow: 0 8px 32px #b7cbb0cc, 0 4px 16px #00000033;
-      border-color: #6a8c5a;
-    }
-
-    .photo-card img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      /* 讓圖片區域為正方形，可依需求調整比例 */
-      height: auto;
-      max-height: 260px;
-      object-fit: cover;
-      background: #f7f3e3;
-      display: block;
-      filter: brightness(0.97) contrast(1.05) saturate(1.08);
-      box-shadow: 0 2px 8px #b7cbb055;
-    }
-
-    /* 若想維持原本高度不變，則可省略 aspect-ratio 與 max-height */
-
-    .caption {
-      padding: 1rem 0.5rem 0.5rem 0.5rem;
-      font-size: 1.05rem;
-      color: #3e5c3a;
-      background: #e3f6e8;
-      text-align: center;
-      border-bottom-left-radius: 1.5rem;
-      border-bottom-right-radius: 2.2rem;
-      position: relative;
-      min-height: 3.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Microsoft JhengHei', serif;
-      border-top: 1px dashed #a3b18a;
-    }
-
-    .material-icons {
-      font-size: 1.3em;
-      vertical-align: middle;
-      color: #a3b18a;
-      margin-right: 0.3em;
-    }
-
-    .quotes {
-      text-align: center;
-      margin: 2rem 0 3rem 0;
-    }
-
-    .quotes blockquote {
-      font-size: 1.2rem;
-      color: #3e5c3a;
-      background: #e3f6e8;
-      display: inline-block;
-      padding: 1rem 2rem;
-      border-radius: 2rem;
-      box-shadow: 0 2px 8px #b7cbb0, 0 1px 2px #00000011;
-      margin: 0 0 1rem 0;
-      font-style: italic;
-      font-family: 'Microsoft JhengHei', serif;
-      border: 1.5px dashed #a3b18a;
-      text-align: left;
-    }
-
-    .footer {
-      text-align: center;
-      color: #6a8c5a;
-      font-size: 1rem;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5em;
-      font-family: 'Microsoft JhengHei', serif;
-    }
-
-    .footer .material-icons {
-      color: #3e5c3a;
-      font-size: 1.2em;
-      margin: 0 0.2em;
-    }
-
-    @media (max-width: 600px) {
-      .gallery {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .photo-card {
-        width: 90vw;
-      }
-
-      .timeline {
-        padding: 1rem;
-      }
-    }
-
-    /* Ripple effect for cards */
-    .photo-card:active::after {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 120%;
-      height: 120%;
-      background: rgba(163, 177, 138, 0.18);
-      border-radius: 50%;
-      transform: translate(-50%, -50%) scale(0.8);
-      animation: ripple 0.5s linear;
-      pointer-events: none;
-    }
-
-    @keyframes ripple {
-      to {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(1.8);
-      }
-    }
-
-    .anniversary-title {
-      font-family: 'Pacifico', 'Noto Serif JP', cursive, serif;
-      letter-spacing: 2px;
-      color: #7a5c3a;
-      font-weight: normal;
-    }
-
-    .anniversary-highlight {
-      font-size: 1.1em;
-      color: #a3b18a;
-    }
-
-    /* 抽出原本 a 樣式 */
-    .no-link-style {
-      color: inherit;
-      text-decoration: none;
-      cursor: pointer;
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 
 <body>
-  <div class="header">
-    <canvas class="love-anim"></canvas>
-    <h1>存摺子 ❤️ 鮭魚子</h1>
-    <h2 class="anniversary-title">
+  <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <button type="button" class="motion-toggle" id="motion-toggle" aria-label="暫停背景飄落愛心動畫">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <rect x="6" y="4" width="4" height="16" rx="1" />
+      <rect x="14" y="4" width="4" height="16" rx="1" />
+    </svg>
+    <span id="motion-toggle-label">暫停動畫</span>
+  </button>
+
+  <header class="hero">
+    <p class="hero-eyebrow">2023.04.23 — 2025.04.23</p>
+    <h1 class="hero-title">
+      存摺子<span class="hero-heart" aria-label="愛">♥</span>鮭魚子
+    </h1>
+    <p class="hero-subtitle">
       兩個靈魂，攜手走過兩次四季流轉<br>
-      每一張照片，都是愛的詩行<br>
-      <span class="anniversary-highlight">戀愛紀念日快樂！</span>
-    </h2>
-    <div class="countdown" id="countdown"></div>
-  </div>
+      每一張照片，都是愛的詩行
+      <span class="hero-highlight">戀愛紀念日快樂！</span>
+    </p>
 
-  <div class="quotes">
-    <blockquote>
-      親愛的鮭魚子：<br /><br />
-      時光如白駒過隙，轉眼間我們已攜手走過兩次春夏秋冬。
-      回首來時路，若人生曾有風雨與「苦盡」，那麼遇見妳，就是最真實、最甜美的「柑來」。<br /><br />
-      這一路，從羞澀的微笑到默契的眼神，每一刻都成為我心中最珍貴的風景。
-      每一張照片，都是我們愛情的詩行。
-      從水族館的玻璃世界，到油桐花的純白初綻；從異鄉和服的笑顏，到童話國度的歡笑奔跑。
-      我們一同在櫻花樹下漫步，在遊樂園裡歡笑，讓青春的笑聲迴盪在每個角落。
-      曾經划過湖面，也在燈火與花影間留下溫柔的身影。妳的笑容倒映水光，純真如花，溫柔如光。
-      我們並肩走過古厝巷弄、光影展覽，一起收藏回憶。
-      在人潮熙攘的燈會中依偎，在攀岩與撞球的勇氣裡一同成長。
-      在保齡球場與自嘲熊展覽的歡笑與童趣裡，把平凡的日子過成詩，把每一刻都珍藏成永恆。<br /><br />
-      妳的陪伴讓我明白，愛情不僅是浪漫的瞬間，更是日常的點滴。
-      謝謝妳陪我經歷每一個故事，讓愛情在平凡中悄然盛開。
-      每一次牽手、每一聲笑語，都是平凡日子裡最閃亮的星辰。
-      有妳在身邊，世界因此溫柔而明亮。
-      未來的路，願我們繼續攜手，去看更多風景，去經歷更多故事，讓愛情在歲月裡靜靜流淌。<br /><br />
-      我愛妳，勝過昨日，卻不及明天。<br /><br />
-      存摺子敬上<br />
-      2025/04/23
-    </blockquote>
-  </div>
+    <div class="anniversary-counter" id="anniversary-counter" aria-live="polite">
+      <p class="counter-days" id="counter-days"></p>
+      <p class="counter-milestone" id="counter-milestone"></p>
+    </div>
+  </header>
 
-  <div class="gallery">
+  <main class="main-content">
+    <section class="letter-section" aria-labelledby="letter-heading">
+      <article class="letter-card">
+        <header class="letter-header">
+          <h2 class="letter-salutation" id="letter-heading">親愛的鮭魚子：</h2>
+          <time class="letter-date-badge" datetime="2025-04-23">2025.04.23</time>
+        </header>
 
-    <div class="photo-card">
-      <img src="./1.png" alt="XPark水族館">
-      <div class="caption"><a href="https://photos.app.goo.gl/8p5U6FeFHDNoLFqJA" target="_blank" class="no-link-style">
-          在水族館的玻璃世界裡，魚兒悠游，妳的笑容倒映在水光間，愛情也悄悄流淌成溫柔的河流。</a>
+        <div class="letter-body">
+          <p>
+            時光如白駒過隙，轉眼間我們已攜手走過兩次春夏秋冬。回首來時路，若人生曾有風雨與「苦盡」，那麼遇見妳，就是最真實、最甜美的「柑來」。
+          </p>
+          <p>
+            這一路，從羞澀的微笑到默契的眼神，每一刻都成為我心中最珍貴的風景。每一張照片，都是我們愛情的詩行。從水族館的玻璃世界，到油桐花的純白初綻；從異鄉和服的笑顏，到童話國度的歡笑奔跑。我們一同在櫻花樹下漫步，在遊樂園裡歡笑，讓青春的笑聲迴盪在每個角落。曾經划過湖面，也在燈火與花影間留下溫柔的身影。妳的笑容倒映水光，純真如花，溫柔如光。我們並肩走過古厝巷弄、光影展覽，一起收藏回憶。在人潮熙攘的燈會中依偎，在攀岩與撞球的勇氣裡一同成長。在保齡球場與自嘲熊展覽的歡笑與童趣裡，把平凡的日子過成詩，把每一刻都珍藏成永恆。
+          </p>
+          <p>
+            妳的陪伴讓我明白，愛情不僅是浪漫的瞬間，更是日常的點滴。謝謝妳陪我經歷每一個故事，讓愛情在平凡中悄然盛開。每一次牽手、每一聲笑語，都是平凡日子裡最閃亮的星辰。有妳在身邊，世界因此溫柔而明亮。未來的路，願我們繼續攜手，去看更多風景，去經歷更多故事，讓愛情在歲月裡靜靜流淌。
+          </p>
+        </div>
+
+        <footer class="letter-closing">
+          <p class="letter-vow">我愛妳，勝過昨日，卻不及明天。</p>
+          <p class="letter-signature">
+            存摺子敬上<br>
+            2025 / 04 / 23
+          </p>
+        </footer>
+      </article>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="section-heading">
+        <p class="section-heading-eyebrow">Our Memories</p>
+        <h2 id="gallery-heading">我們的十七個片刻</h2>
+        <p>點擊照片可放大細看並左右切換，點擊相簿連結可回味完整回憶</p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    存摺子 <span class="hero-heart" aria-hidden="true">♥</span> 鮭魚子｜戀愛永遠進行中
+  </footer>
+
+  <!-- 原生燈箱對話框（支援 light-dismiss 與鍵盤操作） -->
+  <dialog class="lightbox-dialog" id="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-layout">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lightbox-counter">01 / 17</span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="關閉放大檢視">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="上一張照片">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <img id="lightbox-img" src="" alt="">
+
+        <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="下一張照片">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-footer">
+        <div class="lightbox-text">
+          <h3 class="lightbox-title" id="lightbox-title"></h3>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+        <a class="lightbox-album-btn" id="lightbox-album-link" href="#" target="_blank" rel="noopener noreferrer">
+          前往相簿
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </a>
       </div>
     </div>
+  </dialog>
 
-    <div class="photo-card">
-      <img src="./2.png" alt="油桐花" style="object-position: 65% 0%;">
-      <div class="caption"> <a href="https://photos.app.goo.gl/5oBvJCjm41Su2yJNA" target="_blank"
-          class="no-link-style">初見時的妳，如同油桐花初綻，純白無瑕，帶著一點靦腆與好奇，讓我的世界也跟著明亮起來。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./3.png" alt="淺草&和服">
-      <div class="caption"><a href="https://photos.app.goo.gl/SB9D8StRpEHNUU2y9" target="_blank"
-          class="no-link-style">和服下的笑顏，是旅途中最美的風景。漫步異鄉街頭，彼此的陪伴讓每一步都溫柔而踏實。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./4.png" alt="東京迪士尼">
-      <div class="caption"><a href="https://photos.app.goo.gl/UhCPtCqtFXiffEJTA" target="_blank"
-          class="no-link-style">在童話國度裡，我們像孩子一樣歡笑奔跑，把快樂和夢想都收藏進彼此的心裡。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./5.png" alt="埔心牧場&划船">
-      <div class="caption"><a href="https://photos.app.goo.gl/fVpC4N6TMu7XGBZN9" target="_blank"
-          class="no-link-style">同舟共渡的時光，無論前方風平浪靜或波瀾壯闊，有妳在身旁，未來都值得期待。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./6.png" alt="小人國遊樂園">
-      <div class="caption"><a href="https://photos.app.goo.gl/U1JPusCXg5y7ap63A" target="_blank"
-          class="no-link-style">青春的笑聲在遊樂園裡迴盪，妳的快樂感染著我，讓愛情也變得勇敢又燦爛。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./7.png" alt="花之舞光影展" style="object-position: 0% 0%;">
-      <div class="caption"><a href="https://photos.app.goo.gl/RaaxUVPZ682Jo5BC6" target="_blank"
-          class="no-link-style">光影流轉，花影搖曳。妳的身影在燈光下格外溫柔，時光彷彿也慢了下來，只為記住這一刻。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./8.png" alt="新竹公園櫻花">
-      <div class="caption"><a href="https://photos.app.goo.gl/TR1Yvin5TrsZDjHF7" target="_blank"
-          class="no-link-style">櫻花樹下，妳的笑容比花還燦爛。愛情如春日花雨，悄悄落在我們的肩上，溫柔又長久。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./9.png" alt="六福村遊樂園">
-      <div class="caption"><a href="https://photos.app.goo.gl/YS88JpdHZofXfzQn7" target="_blank"
-          class="no-link-style">旋轉木馬上的歡笑，是我們青春最純真的記號。願快樂如木馬般，永不止息地旋轉。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./16.png" alt=苗栗蘆竹湳古厝">
-      <div class="caption"><a href="https://photos.app.goo.gl/tdf1dApuzzG7g1p79" target="_blank"
-          class="no-link-style">漫步苗栗蘆竹湳客庄，紅磚古厝巷弄間，時光凝結。並肩留下青春笑顏，溫暖記憶，是我們走過的客家風情。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./15.png" alt=TeamLab展覽">
-      <div class="caption"><a href="https://photos.app.goo.gl/WgyScc4DPgvFAiCu5" target="_blank"
-          class="no-link-style">光影交織的奇幻空間裡，鏡片反射著同樣的笑意。我們並肩，將此刻的溫暖與繽紛，收錄在心底。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./17.png" alt="撞球">
-      <div class="caption"><a href="https://photos.app.goo.gl/b5x9385ehokV814J9" target="_blank"
-          class="no-link-style">撞球室裡，新手女孩靦腆握桿，身旁的他溫柔微笑。青春瞬間定格，留下初學時光的美好回憶。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./14.png" alt="保齡球">
-      <div class="caption"><a href="https://photos.app.goo.gl/ykdDiHNNSTfp9b5m7" target="_blank"
-          class="no-link-style">笨拙拿起沉甸甸的球，我們是保齡球新手。暖黃燈光下，留下此刻有些傻氣卻溫馨的笑顏。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./10.png" alt="自嘲熊展覽" style="object-position: 65% 0%;   object-fit: fill;">
-      <div class="caption"><a href="https://photos.app.goo.gl/qxfK7HBQJdenoB5S8" target="_blank"
-          class="no-link-style">和自嘲熊合影的瞬間，妳的童心與可愛讓我深深著迷。一起歡笑，是最幸福的日常。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./11.png" alt="2025竹北燈會" style="object-position: 0% 30%;">
-      <div class="caption"><a href="https://photos.app.goo.gl/Fk1eDj66jYYw4uWp6" target="_blank"
-          class="no-link-style">燈火點亮夜色，也照亮我們的未來。妳在身邊，平凡的夜晚也變得溫馨而明亮。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./12.png" alt="2025桃園燈會" style="object-position: 0% 30%;">
-      <div class="caption"><a href="https://photos.app.goo.gl/8rcaomivS85jsys46" target="_blank"
-          class="no-link-style">在人潮中依偎，感受彼此的溫度。幸福其實很簡單，就是和妳一起靜靜走過每個夜晚。</a>
-      </div>
-    </div>
-
-    <div class="photo-card">
-      <img src="./13.png" alt="攀岩">
-      <div class="caption"><a href="https://photos.app.goo.gl/QyYnhKCwDfFsNwz39" target="_blank"
-          class="no-link-style">每一次攀登，都是勇氣的證明。謝謝妳陪我一起突破自己，讓愛情也不斷成長茁壯。</a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- 放大圖片的燈箱遮罩與大圖容器 -->
-  <div id="lightbox-overlay"
-    style="display:none;position:fixed;z-index:1000;top:0;left:0;width:100vw;height:100vh;background:rgba(40,40,40,0.75);justify-content:center;align-items:center;">
-    <img id="lightbox-img" src="" alt="放大圖片"
-      style="max-width:90vw;max-height:90vh;border-radius:1.5rem;box-shadow:0 8px 32px #0008;">
-  </div>
-
-  <div class="footer">
-    存摺子 ❤️ 鮭魚子｜戀愛永遠進行中
-  </div>
-
-  <script>
-    // 交往天數與周年計算
-    function updateAnniversary() {
-      const startDate = new Date('2023-04-23T00:00:00');
-      const now = new Date();
-      // 計算交往天數（含今天）
-      const diffTime = now.setHours(0, 0, 0, 0) - startDate.getTime();
-      const days = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
-      // 計算第幾周年
-      const years = now.getFullYear() - startDate.getFullYear() - (now.getMonth() < startDate.getMonth() || (now.getMonth() === startDate.getMonth() && now.getDate() < startDate.getDate()) ? 1 : 0);
-      // 是否為周年日
-      const isAnniversary = now.getMonth() === startDate.getMonth() && now.getDate() === startDate.getDate();
-      let text = `我們已攜手走過第 ${days} 個晨昏。<br/>`;
-      if (isAnniversary && years > 0) {
-        text += `今天是屬於我們的第 ${years} 個春天，也是愛情悄然盛開的紀念日。<br/>`;
-      } else if (years > 0) {
-        text += `這段旅程，已悄悄寫下第 ${years} 年的詩行。`;
-      }
-      document.getElementById('countdown').innerHTML = text;
-    }
-    setInterval(updateAnniversary, 1000 * 60 * 10); // 每 10 分鐘更新一次即可
-    updateAnniversary();
-
-    // 愛心動畫
-    const canvas = document.querySelector('.love-anim');
-    const ctx = canvas.getContext('2d');
-    let hearts = [];
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    function drawHeart(x, y, size, color, alpha) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.beginPath();
-      ctx.moveTo(x, y + size / 4);
-      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + size / 4);
-      ctx.bezierCurveTo(x - size / 2, y + size / 2, x, y + size * 0.8, x, y + size);
-      ctx.bezierCurveTo(x, y + size * 0.8, x + size / 2, y + size / 2, x + size / 2, y + size / 4);
-      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + size / 4);
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.restore();
-    }
-    function randomColor() {
-      const colors = ['#ff6f91', '#ffb6c1', '#ff8fab', '#ffd6e0', '#fff0f5'];
-      return colors[Math.floor(Math.random() * colors.length)];
-    }
-    function spawnHeart() {
-      hearts.push({
-        x: Math.random() * canvas.width,
-        y: canvas.height + 20,
-        size: 18 + Math.random() * 18,
-        color: randomColor(),
-        alpha: 0.7 + Math.random() * 0.3,
-        speed: 1 + Math.random() * 1.5,
-        drift: (Math.random() - 0.5) * 1.2
-      });
-    }
-    function animateHearts() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = hearts.length - 1; i >= 0; i--) {
-        const h = hearts[i];
-        h.y -= h.speed;
-        h.x += h.drift;
-        h.alpha -= 0.0015;
-        drawHeart(h.x, h.y, h.size, h.color, h.alpha);
-        if (h.y < -30 || h.alpha <= 0) hearts.splice(i, 1);
-      }
-      if (hearts.length < 30 && Math.random() < 0.5) spawnHeart();
-      requestAnimationFrame(animateHearts);
-    }
-    animateHearts();
-
-    // 圖片點擊放大（燈箱效果）
-    document.querySelectorAll('.photo-card img').forEach(function (img) {
-      img.style.cursor = 'zoom-in';
-      img.addEventListener('click', function () {
-        var overlay = document.getElementById('lightbox-overlay');
-        var bigImg = document.getElementById('lightbox-img');
-        bigImg.src = this.src;
-        bigImg.alt = this.alt;
-        overlay.style.display = 'flex';
-      });
-    });
-    document.getElementById('lightbox-overlay').addEventListener('click', function (e) {
-      if (e.target === this) {
-        this.style.display = 'none';
-        document.getElementById('lightbox-img').src = '';
-      }
-    });
-  </script>
+  <script src="./memories.js" defer></script>
+  <script src="./script.js" defer></script>
 </body>
-</html>
 
+</html>
