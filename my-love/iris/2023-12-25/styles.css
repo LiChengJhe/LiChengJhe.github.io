@@ -1,104 +1,640 @@
+/* ==========================================================================
+   給鮭魚子的聖誕節卡片 (2023-12-25)
+   Structure:
+     1. Design Tokens
+     2. Reset & Base Layout
+     3. Ambient Snowfall & Motion Control
+     4. Scene Header & Stage
+     5. Gift Box (Lid, Box, Ribbons, Bow, Glow, Shadow)
+     6. Greeting Card
+     7. Open & Interactive States
+     8. Sparkles & Reduced Motion / Responsive Adjustments
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette: Cozy Christmas Eve evergreen, warm candlelight, festive crimson & champagne gold */
+  --color-bg-top: #183329;
+  --color-bg-mid: #10241d;
+  --color-bg-bottom: #0a1612;
+  --color-candle-glow: rgb(255 214 140 / 0.22);
+
+  --color-ink-primary: #fdf7eb;
+  --color-ink-muted: #d8ccb8;
+  --color-ink-card: #2c1d18;
+  --color-ink-card-accent: #a62626;
+
+  --color-gift-red: #c92a2a;
+  --color-gift-red-dark: #9e1e1e;
+  --color-gift-red-lid: #d93434;
+  --color-gift-dot: rgb(255 247 235 / 0.9);
+
+  --color-ribbon-light: #f6df98;
+  --color-ribbon-mid: #dfb44f;
+  --color-ribbon-dark: #b68828;
+
+  --color-card-paper: #fffaf0;
+  --color-card-border: #eadbc2;
+  --color-focus-ring: #f6df98;
+
+  /* Typography */
+  --font-serif-tc: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+
+  /* Responsive Gift Dimensions */
+  --box-width: clamp(248px, 68vw, 336px);
+  --box-height: calc(var(--box-width) * 0.56);
+  --lid-width: calc(var(--box-width) + 14px);
+  --lid-height: calc(var(--box-width) * 0.175);
+  --ribbon-size: calc(var(--box-width) * 0.145);
+
+  /* Radii & Shadows */
+  --radius-box: 10px;
+  --radius-card: 14px;
+  --shadow-box:
+    0 22px 44px rgb(0 0 0 / 0.45),
+    0 6px 16px rgb(0 0 0 / 0.3);
+  --shadow-lid:
+    0 10px 22px rgb(0 0 0 / 0.35),
+    0 2px 6px rgb(0 0 0 / 0.25);
+  --shadow-card:
+    0 20px 40px rgb(0 0 0 / 0.42),
+    0 4px 12px rgb(0 0 0 / 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base Layout
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
-  background: #f0e0bc;
-  padding-top: 160px;
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
 }
 
-.present {
-  width: 410px;
-  margin: 0 auto;
-}
-.box,
-.lid {
-  background: radial-gradient(white 15%, transparent 15.1%), rgb(240, 58, 58);
-  background-position: 0 0, 25px 25px;
-  background-size: 50px 50px;
+body {
   position: relative;
-  margin: 0 auto;
-  border-radius: 3px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.6);
-}
-.box {
-  width: 400px;
-  height: 250px;
-}
-.lid {
-  width: 400px;
-  height: 70px;
-  z-index: 1;
-  padding: 0 2px;
-  background-color: rgb(216, 52, 52);
-  top: 16px;
-  left: 0;
-  transition: top ease-out 0.5s, left ease-out 0.5s, transform ease-out 0.5s;
-}
-.lid img {
-  position: absolute;
-  width: 160px;
-  top: -75px;
-  left: 124px;
-  filter: drop-shadow(3px 0px 1px rgba(0, 0, 0, 0.3));
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  font-family: var(--font-serif-tc);
+  color: var(--color-ink-primary);
+  background:
+    radial-gradient(circle at 50% 42%, var(--color-candle-glow) 0%, transparent 56%),
+    radial-gradient(circle at 20% 15%, rgb(255 235 190 / 0.07) 0%, transparent 40%),
+    linear-gradient(180deg, var(--color-bg-top) 0%, var(--color-bg-mid) 52%, var(--color-bg-bottom) 100%);
+  -webkit-font-smoothing: antialiased;
 }
 
-.box span,
-.lid span {
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Accessible focus indicator across all controls */
+:where(button, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Ambient Snowfall & Motion Control
+   -------------------------------------------------------------------------- */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--x, 50%);
+  width: var(--size, 6px);
+  height: var(--size, 6px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.25) 70%, transparent 100%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snowflake {
+    opacity: var(--alpha, 0.7);
+    animation: snowfall var(--duration, 12s) linear var(--delay, 0s) infinite;
+  }
+
+  .snowfall--paused .snowflake {
+    animation-play-state: paused;
+  }
+}
+
+.snowflake:nth-child(1)  { --x: 6%;  --size: 5px; --duration: 13s; --delay: -2s;  --drift: 18px;  --alpha: 0.55; }
+.snowflake:nth-child(2)  { --x: 15%; --size: 7px; --duration: 16s; --delay: -7s;  --drift: -24px; --alpha: 0.7; }
+.snowflake:nth-child(3)  { --x: 24%; --size: 4px; --duration: 11s; --delay: -4s;  --drift: 14px;  --alpha: 0.45; }
+.snowflake:nth-child(4)  { --x: 33%; --size: 6px; --duration: 15s; --delay: -9s;  --drift: -16px; --alpha: 0.65; }
+.snowflake:nth-child(5)  { --x: 42%; --size: 8px; --duration: 18s; --delay: -1s;  --drift: 26px;  --alpha: 0.75; }
+.snowflake:nth-child(6)  { --x: 52%; --size: 5px; --duration: 12s; --delay: -6s;  --drift: -20px; --alpha: 0.5; }
+.snowflake:nth-child(7)  { --x: 61%; --size: 7px; --duration: 17s; --delay: -11s; --drift: 22px;  --alpha: 0.68; }
+.snowflake:nth-child(8)  { --x: 70%; --size: 4px; --duration: 10s; --delay: -3s;  --drift: -12px; --alpha: 0.45; }
+.snowflake:nth-child(9)  { --x: 78%; --size: 6px; --duration: 14s; --delay: -8s;  --drift: 16px;  --alpha: 0.62; }
+.snowflake:nth-child(10) { --x: 86%; --size: 8px; --duration: 19s; --delay: -5s;  --drift: -25px; --alpha: 0.72; }
+.snowflake:nth-child(11) { --x: 93%; --size: 5px; --duration: 13s; --delay: -10s; --drift: 15px;  --alpha: 0.55; }
+.snowflake:nth-child(12) { --x: 48%; --size: 4px; --duration: 15s; --delay: -13s; --drift: 18px;  --alpha: 0.4; }
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(var(--drift, 18px), 52dvh, 0);
+  }
+  100% {
+    transform: translate3d(0, 105dvh, 0);
+  }
+}
+
+.motion-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgb(246 223 152 / 0.28);
+  border-radius: 999px;
+  background: rgb(14 31 25 / 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--color-ink-muted);
+  font-family: var(--font-serif-tc);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease-out,
+    color 180ms ease-out,
+    border-color 180ms ease-out,
+    transform 150ms ease-out;
+}
+
+.motion-toggle:hover {
+  background: rgb(24 51 41 / 0.9);
+  border-color: rgb(246 223 152 / 0.55);
+  color: var(--color-ink-primary);
+}
+
+.motion-toggle:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Scene Header & Stage
+   -------------------------------------------------------------------------- */
+.scene {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 640px);
+  min-height: 100dvh;
+  padding: clamp(28px, 5vh, 48px) 20px clamp(24px, 4vh, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.scene__header {
+  text-align: center;
+  padding-top: 8px;
+}
+
+.scene__eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  letter-spacing: 0.14em;
+  color: var(--color-ribbon-light);
+}
+
+.scene__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 4.2vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-primary);
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.35);
+}
+
+.gift-stage {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: clamp(165px, 28vh, 250px);
+  padding-bottom: 8px;
+}
+
+.gift-stage__hint {
+  margin: 26px 0 0;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+  text-align: center;
+  transition: opacity 240ms ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   5. Gift Box (Lid, Box, Ribbons, Bow, Glow, Shadow)
+   -------------------------------------------------------------------------- */
+.gift {
+  position: relative;
+  width: var(--box-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Trigger resets default button styles without creating a stacking context,
+   so the greeting card can sit cleanly between the box body and lid. */
+.gift__trigger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-box);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Shared festive polka-dot wrapping paper */
+.gift__box,
+.gift__lid {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-box);
+  background-color: var(--color-gift-red);
+  background-image:
+    linear-gradient(105deg, rgb(255 255 255 / 0.14) 0%, transparent 38%, rgb(0 0 0 / 0.16) 100%),
+    radial-gradient(var(--color-gift-dot) 15%, transparent 16%),
+    radial-gradient(var(--color-gift-dot) 15%, transparent 16%);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  background-position: 0 0, 0 0, 22px 22px;
+}
+
+.gift__lid {
+  width: var(--lid-width);
+  height: var(--lid-height);
+  margin-bottom: -14px;
+  z-index: 5;
+  background-color: var(--color-gift-red-lid);
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 0.24),
+    inset 0 -3px 6px rgb(80 10 10 / 0.28),
+    var(--shadow-lid);
+  transform-origin: center bottom;
+  /* Standard ease-out fallback followed by inline linear() spring easing */
+  transition:
+    transform 650ms ease-out,
+    opacity 320ms ease-out;
+  transition-timing-function: linear(
+    0, 0.09 4%, 0.34 10%, 0.89 22%, 1.07 32%, 1.03 44%, 0.99 60%, 1
+  );
+}
+
+.gift__box {
+  width: var(--box-width);
+  height: var(--box-height);
+  z-index: 4;
+  box-shadow:
+    inset 0 12px 18px -10px rgb(0 0 0 / 0.45),
+    inset 0 -4px 10px rgb(60 5 5 / 0.35),
+    var(--shadow-box);
+  transition: transform 220ms ease-out;
+}
+
+/* Satin Gold Ribbons */
+.gift__ribbon {
   position: absolute;
   display: block;
-  background-color: rgba(235, 199, 0, 0.8);
-  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(
+    90deg,
+    var(--color-ribbon-dark) 0%,
+    var(--color-ribbon-mid) 22%,
+    var(--color-ribbon-light) 50%,
+    var(--color-ribbon-mid) 78%,
+    var(--color-ribbon-dark) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgb(255 248 220 / 0.32),
+    0 2px 6px rgb(0 0 0 / 0.22);
 }
-.box span:first-child {
-  width: 100%;
-  height: 60px;
-  top: 80px;
-}
-.box span:last-child,
-.lid span {
-  width: 60px;
+
+.gift__ribbon--vertical {
+  top: 0;
+  left: 50%;
+  width: var(--ribbon-size);
   height: 100%;
-  left: 170px;
+  transform: translateX(-50%);
 }
-.lid span {
-  left: 172px;
+
+.gift__ribbon--horizontal {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: var(--ribbon-size);
+  transform: translateY(-50%);
+  background: linear-gradient(
+    180deg,
+    var(--color-ribbon-dark) 0%,
+    var(--color-ribbon-mid) 22%,
+    var(--color-ribbon-light) 50%,
+    var(--color-ribbon-mid) 78%,
+    var(--color-ribbon-dark) 100%
+  );
 }
-.promo {
-  color: rgb(255, 255, 255);
-  font-family: Georgia, "Times New Roman", Times, serif;
-  text-shadow: 0px 0px 6px rgba(0, 0, 0, 0.9);
-  text-align: center;
-  position: relative;
-  top: 10px;
-  height: 0px;
-  transition: all ease-out 0.5s;
-}
-.promo p {
-  font-size: 24px;
-  margin: 0;
-}
-.promo h2 {
-  font-size: 40px;
-  margin: 0;
-}
-.promo img {
+
+/* Metallic Star Bow */
+.gift__bow {
   position: absolute;
-  top: -25px;
-  left: 50px;
-  z-index: -1;
-  transition: all ease-out 0.5s;
-  transform: rotateZ(0deg);
-  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.4));
-}
-.present:hover .lid {
-  top: -94px;
-  transform: rotateZ(10deg);
-  left: 10px;
+  left: 50%;
+  bottom: 72%;
+  width: calc(var(--box-width) * 0.42);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.38));
+  pointer-events: none;
 }
 
-.present:hover .promo {
-  top: -80px;
+/* Warm inner candlelight aura */
+.gift__glow {
+  position: absolute;
+  bottom: calc(var(--box-height) * 0.55);
+  left: 50%;
+  width: calc(var(--box-width) * 1.15);
+  height: calc(var(--box-width) * 0.9);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 224 148 / 0.55) 0%,
+    rgb(255 190 100 / 0.18) 45%,
+    transparent 72%
+  );
+  transform: translateX(-50%) scale(0.5);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition:
+    transform 600ms ease-out,
+    opacity 500ms ease-out;
 }
 
-.present:hover .promo img {
-  transform: rotateZ(-28deg);
-  left: -38px;
-  top: -50px;
+/* Grounded ambient shadow */
+.gift__shadow {
+  width: 92%;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.55) 0%, transparent 72%);
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 450ms ease-out, opacity 450ms ease-out;
+}
+
+/* Subtle inviting wiggle when closed */
+@media (prefers-reduced-motion: no-preference) {
+  .gift[data-open="false"] .gift__lid {
+    animation: lid-invite 4.2s ease-in-out 1.4s infinite;
+  }
+
+  .gift[data-open="false"]:hover .gift__lid,
+  .gift[data-open="false"] .gift__trigger:focus-visible .gift__lid {
+    animation: none;
+  }
+}
+
+@keyframes lid-invite {
+  0%, 84%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  88% {
+    transform: translate3d(0, -6px, 0) rotate(-1.5deg);
+  }
+  92% {
+    transform: translate3d(0, -4px, 0) rotate(1.5deg);
+  }
+  96% {
+    transform: translate3d(0, -2px, 0) rotate(-0.6deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Greeting Card
+   -------------------------------------------------------------------------- */
+.greeting-card {
+  position: absolute;
+  bottom: calc(var(--box-height) * 0.2);
+  left: 50%;
+  z-index: 3;
+  width: clamp(224px, 62vw, 296px);
+  padding: 14px 16px 18px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-card-border);
+  background:
+    radial-gradient(circle at 50% 0%, rgb(255 255 255 / 0.9) 0%, transparent 70%),
+    var(--color-card-paper);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, 36px, 0) scale(0.84) rotate(-2deg);
+  /* Standard ease-out fallback followed by inline linear() spring easing */
+  transition:
+    transform 680ms ease-out,
+    opacity 320ms ease-out;
+  transition-timing-function: linear(
+    0, 0.08 4%, 0.31 10%, 0.86 22%, 1.06 33%, 1.02 46%, 0.99 64%, 1
+  );
+}
+
+.greeting-card__frame {
+  width: clamp(128px, 36vw, 168px);
+  margin: 0 auto 12px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow:
+    0 4px 12px rgb(44 29 24 / 0.14),
+    0 0 0 1px rgb(44 29 24 / 0.08);
+  transform: rotate(-1.5deg);
+  transition: transform 600ms ease-out;
+}
+
+.greeting-card__photo {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.greeting-card__message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.greeting-card__senders {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.8vw, 1.08rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-card);
+}
+
+.greeting-card__wish {
+  margin: 0;
+  font-size: clamp(1.12rem, 3.4vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-card-accent);
+}
+
+/* --------------------------------------------------------------------------
+   7. Open & Interactive States
+   -------------------------------------------------------------------------- */
+/* Hover peek when closed (pointer devices only) */
+@media (hover: hover) {
+  .gift[data-open="false"] .gift__trigger:hover .gift__lid {
+    transform: translate3d(0, -14px, 0) rotate(-2.5deg);
+  }
+}
+
+/* Press feedback */
+.gift__trigger:active .gift__box {
+  transform: scale(0.985);
+}
+
+/* Open state: lid pops playfully aside, glow blooms, card springs upward */
+.gift[data-open="true"] .gift__lid {
+  z-index: 2;
+  opacity: 0.88;
+  transform: translate3d(58%, -120px, 0) rotate(24deg) scale(0.92);
+}
+
+.gift[data-open="true"] .gift__glow {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.1);
+}
+
+.gift[data-open="true"] .greeting-card {
+  z-index: 6;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(-50%, calc(-1 * var(--box-height) * 0.72), 0) scale(1) rotate(0deg);
+}
+
+.gift[data-open="true"] .greeting-card__frame {
+  transform: rotate(-2.5deg);
+}
+
+.gift[data-open="true"] .gift__shadow {
+  transform: scaleX(1.06);
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   8. Sparkles & Reduced Motion / Responsive Adjustments
+   -------------------------------------------------------------------------- */
+.gift__sparkles {
+  position: absolute;
+  bottom: calc(var(--box-height) * 0.85);
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  width: var(--sparkle-size, 8px);
+  height: var(--sparkle-size, 8px);
+  border-radius: 50%;
+  background: var(--sparkle-color, var(--color-ribbon-light));
+  box-shadow: 0 0 8px var(--sparkle-color, var(--color-ribbon-light));
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sparkle {
+    animation: sparkle-burst 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes sparkle-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.4);
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -120px), 0) scale(1.1);
+  }
+}
+
+/* Reduced-motion: keep instant/fade state changes without bouncy travel */
+@media (prefers-reduced-motion: reduce) {
+  .gift__lid,
+  .greeting-card,
+  .greeting-card__frame,
+  .gift__glow,
+  .gift__box,
+  .gift__shadow {
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+}
+
+/* Mobile fine-tuning so header and tilted lid stay comfortably inside narrow viewports */
+@media (max-width: 520px) {
+  .scene__header {
+    padding-top: 40px;
+  }
+
+  .gift-stage {
+    padding-top: clamp(160px, 26vh, 210px);
+  }
+
+  .gift[data-open="true"] .gift__lid {
+    opacity: 0.65;
+    transform: translate3d(34%, -100px, 0) rotate(20deg) scale(0.84);
+  }
+
+  .gift[data-open="true"] .greeting-card {
+    transform: translate3d(-50%, calc(-1 * var(--box-height) * 0.78), 0) scale(1) rotate(0deg);
+  }
 }

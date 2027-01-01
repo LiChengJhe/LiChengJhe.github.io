@@ -1,34 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 
 <head>
-  <meta http-equiv="cache-control" content="max-age=0" />
-  <meta http-equiv="cache-control" content="no-cache" />
-  <meta http-equiv="expires" content="0" />
-  <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-  <meta http-equiv="pragma" content="no-cache" />
-  <link rel="icon" href="./assets/bear-gift.gif">
-  <base href=".">
-  <title>給鮭魚子的聖誕節卡片💌</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="存摺子和熊熊送給鮭魚子的 2023 聖誕節互動禮物卡片" />
+  <title>給鮭魚子的聖誕節卡片 💌</title>
+
+  <!-- Inline SVG favicon so it works reliably without external missing assets -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>"
+  />
+
+  <!-- Typography: Editorial serif for Traditional Chinese & festive English accent -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Serif+TC:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./script.js" defer></script>
 </head>
 
 <body>
-  <div class="present">
-    <div class="lid">
-      <span></span>
-      <img loop="true" autoplay="true" alt="" src="./assets/starbow.png" />
-    </div>
-    <div class="promo">
-      <p>存摺子 和 熊熊</p>
-      <p>祝 鮭魚子 聖誕節快樂</p>
-      <img width="200" src="./assets/beer-santa.png" alt="" />
-    </div>
-    <div class="box">
-      <span></span>
-      <span></span>
-    </div>
+  <!-- Ambient snowfall layer (decorative, pauseable via control button) -->
+  <div class="snowfall" aria-hidden="true">
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
+    <span class="snowflake"></span>
   </div>
+
+  <!-- Motion pause/resume control for accessibility (WCAG 2.2.2) -->
+  <button
+    type="button"
+    id="snow-toggle"
+    class="motion-toggle"
+    aria-label="暫停飄雪動畫"
+  >
+    <span class="motion-toggle__icon" aria-hidden="true">❄</span>
+    <span class="motion-toggle__label">暫停飄雪</span>
+  </button>
+
+  <main class="scene">
+    <header class="scene__header">
+      <p class="scene__eyebrow">Merry Christmas · 2023.12.25</p>
+      <h1 class="scene__title">給鮭魚子的聖誕禮物</h1>
+    </header>
+
+    <!-- Interactive Gift Box Container -->
+    <section class="gift-stage" aria-label="聖誕禮物盒">
+      <div class="gift" id="gift" data-open="false">
+        <!-- Warm inner glow revealed when opened -->
+        <div class="gift__glow" aria-hidden="true"></div>
+
+        <!-- Sparkle burst container populated on open -->
+        <div class="gift__sparkles" id="gift-sparkles" aria-hidden="true"></div>
+
+        <!-- Greeting Card rising out of the box -->
+        <article
+          class="greeting-card"
+          id="greeting-card"
+          aria-hidden="true"
+        >
+          <div class="greeting-card__frame">
+            <img
+              class="greeting-card__photo"
+              src="./assets/beer-santa.png"
+              alt="戴著聖誕帽騎在馴鹿上的可愛小白熊插畫"
+              width="200"
+              height="248"
+            />
+          </div>
+          <div class="greeting-card__message">
+            <p class="greeting-card__senders">存摺子 和 熊熊</p>
+            <p class="greeting-card__wish">祝 鮭魚子 聖誕節快樂</p>
+          </div>
+        </article>
+
+        <!-- Clickable / Keyboard-accessible Gift Trigger -->
+        <button
+          type="button"
+          id="gift-trigger"
+          class="gift__trigger"
+          aria-expanded="false"
+          aria-controls="greeting-card"
+          aria-label="打開聖誕禮物盒"
+        >
+          <!-- Gift Lid -->
+          <span class="gift__lid" aria-hidden="true">
+            <span class="gift__ribbon gift__ribbon--vertical"></span>
+            <img
+              class="gift__bow"
+              src="./assets/starbow.png"
+              alt=""
+              width="160"
+              height="112"
+            />
+          </span>
+
+          <!-- Gift Box Body -->
+          <span class="gift__box" aria-hidden="true">
+            <span class="gift__ribbon gift__ribbon--horizontal"></span>
+            <span class="gift__ribbon gift__ribbon--vertical"></span>
+          </span>
+        </button>
+
+        <!-- Ground shadow beneath the gift -->
+        <div class="gift__shadow" aria-hidden="true"></div>
+      </div>
+
+      <p class="gift-stage__hint" id="gift-hint" aria-live="polite">
+        點擊禮物盒拆開驚喜 ✨
+      </p>
+    </section>
+  </main>
 </body>
 
 </html>
