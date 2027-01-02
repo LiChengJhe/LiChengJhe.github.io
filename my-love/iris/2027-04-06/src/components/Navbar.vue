@@ -5,6 +5,8 @@ import { NAV_ITEMS } from '@/data/proposalData'
 
 defineProps<{
   isPlaying: boolean
+  activeSection: string
+  scrollProgress: number
 }>()
 
 defineEmits<{
@@ -29,6 +31,12 @@ onUnmounted(() => {
 
 <template>
   <header class="navbar" :class="{ 'is-scrolled': isScrolled }">
+    <div
+      class="reading-progress"
+      :style="{ transform: `scaleX(${scrollProgress / 100})` }"
+      aria-hidden="true"
+    ></div>
+
     <div class="container navbar-inner">
       <a href="#top" class="brand" aria-label="回到頂部">
         <Heart class="brand-icon" :size="18" />
@@ -42,6 +50,8 @@ onUnmounted(() => {
           :key="item.id"
           :href="`#${item.id}`"
           class="nav-link"
+          :class="{ 'is-active': activeSection === item.id }"
+          :aria-current="activeSection === item.id ? 'location' : undefined"
         >
           {{ item.label }}
         </a>
@@ -78,10 +88,22 @@ onUnmounted(() => {
 
 .navbar.is-scrolled {
   padding-block: 0.7rem;
-  background-color: rgba(253, 250, 246, 0.88);
+  background-color: rgba(253, 250, 246, 0.9);
   backdrop-filter: blur(14px);
   box-shadow: 0 4px 24px rgba(42, 33, 32, 0.06);
   border-bottom: 1px solid var(--color-border);
+}
+
+.reading-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-rose));
+  transform-origin: left center;
+  will-change: transform;
+  pointer-events: none;
 }
 
 .navbar-inner {
@@ -122,37 +144,29 @@ onUnmounted(() => {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 0.4rem;
 }
 
 .nav-link {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--color-ink-soft);
-  position: relative;
-  padding-block: 0.25rem;
-  transition: color 0.2s ease;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1.5px;
-  background-color: var(--color-rose);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.25s ease;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .nav-link:hover {
   color: var(--color-rose);
+  background: rgba(184, 93, 107, 0.07);
 }
 
-.nav-link:hover::after {
-  transform: scaleX(1);
+.nav-link.is-active {
+  color: var(--color-rose-deep);
+  background: var(--color-rose-soft);
+  font-weight: 600;
 }
 
 .audio-toggle {

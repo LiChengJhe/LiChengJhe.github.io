@@ -6,6 +6,8 @@ import type { MemoryItem } from '@/types'
 
 const props = defineProps<{
   memory: MemoryItem | null
+  currentIndex: number
+  totalCount: number
   hasPrev: boolean
   hasNext: boolean
 }>()
@@ -53,6 +55,29 @@ const onPointerUp = (event: PointerEvent) => {
   pressedOutside = false
 }
 
+// Touch swipe navigation on mobile
+let touchStartX = 0
+let touchStartY = 0
+
+const onTouchStart = (event: TouchEvent) => {
+  if (event.touches.length !== 1) return
+  touchStartX = event.touches[0].clientX
+  touchStartY = event.touches[0].clientY
+}
+
+const onTouchEnd = (event: TouchEvent) => {
+  if (event.changedTouches.length !== 1) return
+  const dx = event.changedTouches[0].clientX - touchStartX
+  const dy = event.changedTouches[0].clientY - touchStartY
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+    if (dx > 0 && props.hasPrev) {
+      emit('prev')
+    } else if (dx < 0 && props.hasNext) {
+      emit('next')
+    }
+  }
+}
+
 const onKeydown = (event: KeyboardEvent) => {
   if (!props.memory) return
   if (event.key === 'ArrowLeft' && props.hasPrev) {
@@ -94,9 +119,17 @@ onUnmounted(() => {
     @pointerdown="onPointerDown"
     @pointerup="onPointerUp"
   >
-    <div v-if="memory" class="lightbox-card">
+    <div
+      v-if="memory"
+      class="lightbox-card"
+      @touchstart.passive="onTouchStart"
+      @touchend.passive="onTouchEnd"
+    >
       <div class="lightbox-topbar">
         <div class="lightbox-meta">
+          <span class="lightbox-counter">
+            {{ currentIndex + 1 }} / {{ totalCount }}
+          </span>
           <span class="lightbox-category">
             {{ MEMORY_CATEGORY_LABELS[memory.category] }}
           </span>
@@ -185,7 +218,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1.25rem;
+  gap: 0.75rem;
+  padding: 0.85rem 1.2rem;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -193,24 +227,35 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  font-size: 0.85rem;
+  gap: 0.6rem;
+  font-size: 0.84rem;
   color: var(--color-muted);
 }
 
+.lightbox-counter {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-surface-tinted);
+  border: 1px solid var(--color-border);
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
 .lightbox-category {
-  padding: 0.2rem 0.65rem;
+  padding: 0.18rem 0.62rem;
   border-radius: var(--radius-pill);
   background: var(--color-rose-soft);
   color: var(--color-rose-deep);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
 .lightbox-location {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
   color: var(--color-gold);
   font-weight: 500;
 }
@@ -223,6 +268,7 @@ onUnmounted(() => {
 .close-btn {
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid var(--color-border);
   background: var(--color-surface-tinted);
@@ -244,11 +290,11 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  max-height: 62dvh;
+  max-height: 60dvh;
 }
 
 .lightbox-media img {
-  max-height: 62dvh;
+  max-height: 60dvh;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -259,19 +305,19 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 1.2rem 1.5rem;
+  padding: 1.1rem 1.4rem;
 }
 
 .lightbox-title {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--color-ink);
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.3rem;
 }
 
 .lightbox-caption {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: var(--color-ink-soft);
   margin: 0;
   line-height: 1.7;

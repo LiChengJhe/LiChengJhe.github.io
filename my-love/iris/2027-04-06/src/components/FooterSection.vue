@@ -36,6 +36,12 @@ import { ARCHIVE_LINKS } from '@/data/proposalData'
   padding-block: 3.25rem;
 }
 
+@media (max-width: 820px) {
+  .footer {
+    padding-bottom: 6.25rem;
+  }
+}
+
 .footer-inner {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import Navbar from '@/components/Navbar.vue'
+import QuickDock from '@/components/QuickDock.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import StoryTimeline from '@/components/StoryTimeline.vue'
 import MemoryGallery from '@/components/MemoryGallery.vue'
@@ -10,9 +11,12 @@ import ProposalMoment from '@/components/ProposalMoment.vue'
 import FooterSection from '@/components/FooterSection.vue'
 import { MEMORIES } from '@/data/proposalData'
 import { useAudioPlayer } from '@/composables/useAudioPlayer'
+import { useScrollNavigation } from '@/composables/useScrollNavigation'
 import type { MemoryItem } from '@/types'
 
 const { isPlaying, toggle: toggleAudio } = useAudioPlayer('./audio/melody.mp3')
+const { activeSection, scrollProgress, showBackToTop, scrollToTop } =
+  useScrollNavigation()
 
 const activeLightboxList = ref<MemoryItem[]>(MEMORIES)
 const selectedMemoryId = ref<string | null>(null)
@@ -53,7 +57,12 @@ const showNext = () => {
 </script>
 
 <template>
-  <Navbar :is-playing="isPlaying" @toggle-audio="toggleAudio" />
+  <Navbar
+    :is-playing="isPlaying"
+    :active-section="activeSection"
+    :scroll-progress="scrollProgress"
+    @toggle-audio="toggleAudio"
+  />
 
   <main>
     <HeroSection />
@@ -65,8 +74,16 @@ const showNext = () => {
 
   <FooterSection />
 
+  <QuickDock
+    :active-section="activeSection"
+    :show-back-to-top="showBackToTop"
+    @scroll-top="scrollToTop"
+  />
+
   <PhotoLightbox
     :memory="selectedMemory"
+    :current-index="selectedIndex"
+    :total-count="activeLightboxList.length"
     :has-prev="selectedIndex > 0"
     :has-next="
       selectedIndex >= 0 && selectedIndex < activeLightboxList.length - 1

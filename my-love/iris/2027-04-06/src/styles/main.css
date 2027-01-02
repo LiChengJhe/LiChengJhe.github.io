@@ -91,7 +91,8 @@ dialog::backdrop {
 }
 
 .section {
-  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  padding-block: clamp(3.75rem, 7.5vw, 6.25rem);
+  scroll-margin-top: 4.75rem;
   position: relative;
 }
 
