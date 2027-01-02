@@ -112,10 +112,37 @@ export const STORY_MILESTONES: StoryMilestone[] = [
   },
 ]
 
+export const MEMORY_CATEGORY_LABELS: Record<Exclude<MemoryItem['category'], never>, string> = {
+  daily: '日常約會',
+  celebration: '節日慶祝',
+  travel: '日本旅行',
+}
+
+export const MEMORY_YEAR_META: Record<MemoryItem['year'], { title: string; subtitle: string }> = {
+  '2023': {
+    title: '2023 · 相遇與心動',
+    subtitle: '從第一次約會、油桐花牽手，到第一個浪漫七夕',
+  },
+  '2024': {
+    title: '2024 · 並肩看世界',
+    subtitle: '一起穿上淺草和服、奔向東京迪士尼，也收下四季日常',
+  },
+  '2025': {
+    title: '2025 · 兩週年與默契',
+    subtitle: '兩週年的心跳、燭光生日笑容，與並肩奔跑的青春',
+  },
+  '2026': {
+    title: '2026 · 關西初秋浪漫',
+    subtitle: '宇治茶香、伊根海風、琵琶湖與環球影城的難忘旅程',
+  },
+}
+
 export const MEMORIES: MemoryItem[] = [
+  // 2023
   {
     id: 'baking',
     title: '小日子烘焙坊的午後',
+    year: '2023',
     date: '2023.04.01',
     location: '第一次一起做蛋糕',
     category: 'daily',
@@ -126,6 +153,7 @@ export const MEMORIES: MemoryItem[] = [
   {
     id: 'xpark',
     title: 'XPark 的藍色光影',
+    year: '2023',
     date: '2023.04.16',
     location: '桃園 XPark 水族館',
     category: 'daily',
@@ -134,10 +162,47 @@ export const MEMORIES: MemoryItem[] = [
     alt: 'XPark 水族館合影',
   },
   {
+    id: 'tung-blossom-memory',
+    title: '九芎湖油桐花 · 交往紀念日',
+    year: '2023',
+    date: '2023.04.23',
+    location: '九芎湖雲夢山丘',
+    category: 'celebration',
+    caption: '花瓣落下來的那天，我們牽起了手，正式寫下「我們」的第一頁。',
+    image: './images/story-tung-blossom.png',
+    alt: '九芎湖油桐花樹下的笑顏',
+    objectPosition: '60% 15%',
+  },
+  {
+    id: 'qixi-2023',
+    title: '第一個專屬七夕',
+    year: '2023',
+    date: '2023.08.22',
+    location: '七夕情人節紀念',
+    category: 'celebration',
+    caption: '屬於我們的第一個七夕，把思念與祝福悄悄藏進專屬網頁裡。',
+    image: './images/story-qixi-2023.png',
+    alt: '2023 年七夕專屬紀念圖',
+  },
+
+  // 2024
+  {
+    id: 'asakusa',
+    title: '淺草和服漫步',
+    year: '2024',
+    date: '2024',
+    location: '日本東京 · 淺草',
+    category: 'travel',
+    caption: '和服下的笑顏，是旅途中最美的風景。漫步異鄉街頭，彼此的陪伴讓每一步都踏實。',
+    image: './images/memory-asakusa.png',
+    alt: '穿著和服在淺草街頭的合影',
+  },
+  {
     id: 'disney',
     title: '東京迪士尼的夢',
+    year: '2024',
     date: '2024',
-    location: '東京迪士尼樂園',
+    location: '日本東京 · 迪士尼樂園',
     category: 'travel',
     caption: '在童話國度裡像孩子一樣歡笑奔跑，把快樂與夢想都收藏進彼此心底。',
     image: './images/memory-disney.png',
@@ -146,6 +211,7 @@ export const MEMORIES: MemoryItem[] = [
   {
     id: 'sakura',
     title: '櫻花樹下的我們',
+    year: '2024',
     date: '2024',
     location: '春日花見',
     category: 'daily',
@@ -156,6 +222,7 @@ export const MEMORIES: MemoryItem[] = [
   {
     id: 'teamlab',
     title: 'TeamLab 光影倒影',
+    year: '2024',
     date: '2024',
     location: '光影藝術展',
     category: 'daily',
@@ -163,12 +230,26 @@ export const MEMORIES: MemoryItem[] = [
     image: './images/memory-teamlab.png',
     alt: 'TeamLab 光影展覽合影',
   },
+
+  // 2025
+  {
+    id: 'anniversary-2025',
+    title: '交往兩週年紀念',
+    year: '2025',
+    date: '2025.04.23',
+    location: '兩週年專屬紀念',
+    category: 'celebration',
+    caption: '兩年的擁抱與陪伴，把未來的每一次冒險都打包進同頻的心跳裡。',
+    image: './images/story-anniversary-2025.png',
+    alt: '2025 年交往兩週年紀念照',
+  },
   {
     id: 'wang-steak',
     title: '王品牛排的燭光笑顏',
-    date: '2025',
+    year: '2025',
+    date: '2025.10',
     location: '生日燭光晚餐',
-    category: 'daily',
+    category: 'celebration',
     caption: '端上寫著生日祝福的小甜點時，妳笑得像小朋友一樣發光，是我見過最美的風景。',
     image: './images/memory-wang-steak.png',
     alt: '王品牛排慶生合影',
@@ -176,6 +257,7 @@ export const MEMORIES: MemoryItem[] = [
   {
     id: 'snoopy-run',
     title: '史努比路跑的青春腳步',
+    year: '2025',
     date: '2025',
     location: '史努比主題路跑',
     category: 'daily',
@@ -183,9 +265,12 @@ export const MEMORIES: MemoryItem[] = [
     image: './images/memory-snoopy-run.png',
     alt: '史努比路跑合影',
   },
+
+  // 2026
   {
     id: 'uji',
     title: '京都宇治平等院',
+    year: '2026',
     date: '2026.10',
     location: '日本京都 · 宇治',
     category: 'travel',
@@ -196,6 +281,7 @@ export const MEMORIES: MemoryItem[] = [
   {
     id: 'ine',
     title: '海之京都 · 伊根舟屋',
+    year: '2026',
     date: '2026.10',
     location: '日本京都 · 伊根灣',
     category: 'travel',
@@ -204,8 +290,20 @@ export const MEMORIES: MemoryItem[] = [
     alt: '伊根灣遊覽船風景',
   },
   {
+    id: 'biwako',
+    title: '琵琶湖山頂露台',
+    year: '2026',
+    date: '2026.10',
+    location: '日本滋賀 · 琵琶湖',
+    category: 'travel',
+    caption: '站在 1,100 公尺的山頂俯瞰湛藍湖面，只要身邊是妳，處處都是最美的風景。',
+    image: './images/kansai-biwako.jpg',
+    alt: '滋賀琵琶湖山頂露台風景',
+  },
+  {
     id: 'lacollina',
     title: '近江八幡童話草屋',
+    year: '2026',
     date: '2026.10',
     location: '日本滋賀 · La Collina',
     category: 'travel',
@@ -216,6 +314,7 @@ export const MEMORIES: MemoryItem[] = [
   {
     id: 'mario',
     title: '超級任天堂世界',
+    year: '2026',
     date: '2026.10',
     location: '大阪環球影城 USJ',
     category: 'travel',
@@ -225,11 +324,12 @@ export const MEMORIES: MemoryItem[] = [
   },
   {
     id: 'usj-night',
-    title: '魔法城堡的夜色煙火',
-    date: '2026.10',
+    title: '魔法城堡夜色 · 生日慶典',
+    year: '2026',
+    date: '2026.10.23',
     location: '大阪環球影城 · 活米村',
-    category: 'travel',
-    caption: '在夜色裡牽緊妳的手，默默許下心願：往後的每一場冒險，我都會保護妳。',
+    category: 'celebration',
+    caption: '在 10/23 生日夜色裡牽緊妳的手，默默許下心願：往後的每一場冒險，我都會保護妳。',
     image: './images/kansai-usj-night.jpg',
     alt: '霍格華茲城堡夜間煙火',
   },

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { ChevronLeft, ChevronRight, MapPin, X } from 'lucide-vue-next'
+import { MEMORY_CATEGORY_LABELS } from '@/data/proposalData'
 import type { MemoryItem } from '@/types'
 
 const props = defineProps<{
@@ -96,6 +97,9 @@ onUnmounted(() => {
     <div v-if="memory" class="lightbox-card">
       <div class="lightbox-topbar">
         <div class="lightbox-meta">
+          <span class="lightbox-category">
+            {{ MEMORY_CATEGORY_LABELS[memory.category] }}
+          </span>
           <span class="lightbox-location">
             <MapPin :size="14" />
             {{ memory.location }}
@@ -188,9 +192,19 @@ onUnmounted(() => {
 .lightbox-meta {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.7rem;
   font-size: 0.85rem;
   color: var(--color-muted);
+}
+
+.lightbox-category {
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-rose-soft);
+  color: var(--color-rose-deep);
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 
 .lightbox-location {

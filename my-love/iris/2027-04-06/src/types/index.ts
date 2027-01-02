@@ -1,4 +1,5 @@
-export type MemoryCategory = 'all' | 'daily' | 'travel'
+export type MemoryCategory = 'all' | 'daily' | 'celebration' | 'travel'
+export type MemoryYear = 'all' | '2023' | '2024' | '2025' | '2026'
 
 export interface NavItem {
   id: string
@@ -22,6 +23,7 @@ export interface StoryMilestone {
 export interface MemoryItem {
   id: string
   title: string
+  year: Exclude<MemoryYear, 'all'>
   date: string
   location: string
   category: Exclude<MemoryCategory, 'all'>

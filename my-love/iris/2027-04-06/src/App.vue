@@ -14,20 +14,22 @@ import type { MemoryItem } from '@/types'
 
 const { isPlaying, toggle: toggleAudio } = useAudioPlayer('./audio/melody.mp3')
 
+const activeLightboxList = ref<MemoryItem[]>(MEMORIES)
 const selectedMemoryId = ref<string | null>(null)
 
 const selectedIndex = computed(() =>
   selectedMemoryId.value
-    ? MEMORIES.findIndex((item) => item.id === selectedMemoryId.value)
+    ? activeLightboxList.value.findIndex((item) => item.id === selectedMemoryId.value)
     : -1
 )
 
 const selectedMemory = computed<MemoryItem | null>(() =>
-  selectedIndex.value >= 0 ? MEMORIES[selectedIndex.value] : null
+  selectedIndex.value >= 0 ? activeLightboxList.value[selectedIndex.value] : null
 )
 
-const openMemory = (memory: MemoryItem) => {
-  selectedMemoryId.value = memory.id
+const openMemory = (payload: { memory: MemoryItem; list: MemoryItem[] }) => {
+  activeLightboxList.value = payload.list
+  selectedMemoryId.value = payload.memory.id
 }
 
 const closeMemory = () => {
@@ -36,13 +38,16 @@ const closeMemory = () => {
 
 const showPrev = () => {
   if (selectedIndex.value > 0) {
-    selectedMemoryId.value = MEMORIES[selectedIndex.value - 1].id
+    selectedMemoryId.value = activeLightboxList.value[selectedIndex.value - 1].id
   }
 }
 
 const showNext = () => {
-  if (selectedIndex.value >= 0 && selectedIndex.value < MEMORIES.length - 1) {
-    selectedMemoryId.value = MEMORIES[selectedIndex.value + 1].id
+  if (
+    selectedIndex.value >= 0 &&
+    selectedIndex.value < activeLightboxList.value.length - 1
+  ) {
+    selectedMemoryId.value = activeLightboxList.value[selectedIndex.value + 1].id
   }
 }
 </script>
@@ -63,7 +68,9 @@ const showNext = () => {
   <PhotoLightbox
     :memory="selectedMemory"
     :has-prev="selectedIndex > 0"
-    :has-next="selectedIndex >= 0 && selectedIndex < MEMORIES.length - 1"
+    :has-next="
+      selectedIndex >= 0 && selectedIndex < activeLightboxList.length - 1
+    "
     @close="closeMemory"
     @prev="showPrev"
     @next="showNext"
